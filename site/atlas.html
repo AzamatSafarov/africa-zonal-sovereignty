@@ -114,7 +114,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .cinit .csum{margin-left:auto;color:var(--muted)}
 .call{margin-top:7px;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.04em}
 .below{max-width:1280px;width:100%;margin:0 auto;padding:0 20px 70px;min-width:0}
+.legendbox{padding:8px 0 0}
 .legendbar{display:grid;gap:0;padding:2px 0}
+.rail .lgrow{gap:4px 8px;padding:5px 0}
+.rail .lgrow .lgtitle{width:58px}
+.rail .legendbar button{font-size:8px;padding:4px 6px;gap:4px}
+.rail .legendbar i{width:8px;height:8px}
 .lgrow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 0;border-top:1px solid var(--hair2)}
 .lgrow:first-child{border-top:0}
 .lgrow .lgtitle{font-family:var(--mono);font-size:8px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);width:70px;flex:none}
@@ -393,6 +398,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
         <p>Закон принят почти везде. Публичный реестр выданных лицензий есть в ЮАР, Маврикии и на Сейшелах. В остальных шестнадцати странах его нет: лицензии могут быть, но их нельзя посчитать.</p>
       </div>
 
+      <div class="legendbox" id="legend">
+        <div class="secthead"><span>Легенда</span><b id="legendlens">Режимы</b></div>
+        <div class="legendbar" id="legendbar"></div>
+      </div>
+
       <div class="metabox" id="metabox" aria-label="Состояние панели и доля лицензий">
         <div class="mtop"><span>Состояние · <b id="mpYearTop">2026</b></span><span id="mpCount">19 наблюдений</span></div>
         <div class="mrow"><span>в разработке</span><b id="mpDraft">10 / 19 · 53%</b></div>
@@ -456,14 +466,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
       <p class="dek">Те же 126 инициатив, деньги 2025, 54 юрисдикции и внешний индекс. Год на карте фильтрует таблицы; нажатие на страну или ячейку сужает список записей.</p>
     </div>
 
-    <section class="bsec" id="legend">
-      <div class="bhead"><h3>Легенда и фильтры</h3><span id="legendlens">Режимы</span></div>
-      <div class="legendbar" id="legendbar"></div>
-    </section>
-
     <section class="bsec" id="actors">
       <div class="bhead"><h3>Страна × категория</h3><span id="actorcount">126</span></div>
-      <p class="bsub">Цвет ячейки - категория, насыщенность - число записей до выбранного года. «Сети» - крипто-сети, ассоциации и сетевые государства; подтип в записи уточняет, что именно. Нажмите на ячейку, чтобы отфильтровать записи; на страну - чтобы закрепить её на карте.</p>
+      <p class="bsub">Цвет ячейки - категория, насыщенность - число записей до выбранного года. «Сети» - крипто-сети, ассоциации и сетевые государства; подтип в записи уточняет, что именно. В таблице только государства; панафриканские и внешние записи в неё не входят, но остаются в списке записей. Нажмите на ячейку, чтобы отфильтровать записи; на страну - чтобы закрепить её на карте.</p>
       <div class="scroll"><table class="btbl heat2" id="heat2"></table></div>
       <div class="bhead" style="margin-top:18px"><h3>Записи</h3><span id="recordcount"></span></div>
       <div class="records" id="records"></div>
@@ -1221,7 +1226,7 @@ function renderMeta(){
 }
 function renderHeat2(){
   const t=$('#heat2'); if(!t)return;
-  const rows=[...C.map(c=>[c.iso,c.ru]),['AF','Панафриканские'],['GL','Глобальные'],['CH','Швейцария'],['US','США'],['FR','Франция'],['NL','Нидерланды'],['CF','ЦАР'],['HN','Гондурас']];
+  const rows=[...C.map(c=>[c.iso,c.ru]),['CF','ЦАР']];
   let h='<thead><tr><th>Страна</th>'+Object.keys(CATC).map(k=>`<th title="${CATDESC[k]||''}">${CATRU[k]}</th>`).join('')+'<th>Σ</th></tr></thead><tbody>';
   rows.forEach(([iso,ru])=>{
     const by=initByCat(iso); const sum=Object.values(by).reduce((a,b)=>a+b,0);

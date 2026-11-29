@@ -12422,7 +12422,7 @@ function renderHeat(){
     h.appendChild(b);
   });
   h.appendChild(Object.assign(document.createElement('div'),{className:'hh',textContent:'∑'}));
-  const rows=C.map(([iso,ru])=>[iso,ru]).concat([['AF','Панафриканские'],['GL','Глобальные'],['CH','Швейцария · хаб'],['US','США'],['FR','Франция'],['NL','Нидерланды'],['CF','ЦАР'],['HN','Гондурас · кейс']]);
+  const rows=C.map(([iso,ru])=>[iso,ru]).concat([['CF','ЦАР']]);
   rows.forEach(([iso,ru])=>{
     const r=document.createElement('div');
     r.className='hr'+(state.country===iso?' sel':'');
