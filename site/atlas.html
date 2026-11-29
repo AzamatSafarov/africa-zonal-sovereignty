@@ -501,6 +501,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
       <div class="findgrid" id="daogrid"></div>
     </section>
 
+    <section class="bsec" id="licences">
+      <div class="bhead"><h3>Закон и реестр: 7 юрисдикций</h3><span>проверено по регуляторам</span></div>
+      <p class="bsub">Правовая рамка есть у всех семи. Публичный реестр лицензий - у трёх. Это и есть разрыв, на котором держится доклад: закон принят, лицензии не видны.</p>
+      <div class="scroll"><table class="btbl" id="licencetbl"></table></div>
+    </section>
+
     <section class="bsec" id="hub">
       <div class="bhead"><h3>Хаб-риторика и лицензии</h3><span>28 заявок · 11 стран</span></div>
       <p class="bsub">Сколько раз государство или зона называет себя хабом в официальных документах и заявлениях. Самые громкие - Руанда 5, Кения 4, Нигерия 4; ни у одной нет публичного реестра. У ЮАР одна заявка и около 300 лицензий. Связь описательная, не статистическая.</p>
@@ -1370,7 +1376,19 @@ function renderHub(){
   });
   t.innerHTML=h+'</tbody>';
 }
-function renderBelow(){renderLegend();renderHeat2();renderRecords();renderPanelHeat();renderMoneyChart();renderMoneyTbl();renderJur();renderMetlabs();renderDao();renderHub();renderFindings2();}
+function renderLicences(){
+  const t=$('#licencetbl'); if(!t)return;
+  const ST={confirmed:'реестр опубликован',partial:'реестр открыт, число не опубликовано',none:'реестр не опубликован'};
+  const order=['ZA','SC','MU','NG','KE','RW','ZW'];
+  let h='<thead><tr><th>Страна</th><th>Правовая рамка</th><th>Что выдано</th><th>Реестр</th></tr></thead><tbody>';
+  order.forEach(iso=>{
+    const j=JUR[iso]; if(!j)return;
+    const c=BY[iso];
+    h+=`<tr><td>${esc(c?c.ru:iso)}</td><td>${esc(j.frame)}</td><td>${esc(j.lic)}</td><td>${esc(ST[j.st]||j.st)}</td></tr>`;
+  });
+  t.innerHTML=h+'</tbody>';
+}
+function renderBelow(){renderLegend();renderHeat2();renderRecords();renderPanelHeat();renderMoneyChart();renderMoneyTbl();renderJur();renderMetlabs();renderDao();renderLicences();renderHub();renderFindings2();}
 function render(){
   $('#ynum').textContent=year;
   $('#year').value=year;
