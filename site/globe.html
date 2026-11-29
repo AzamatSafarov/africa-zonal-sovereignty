@@ -87,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radiu
 
 <div class="hud top">
   <div>
-    <div class="kicker">3D-конструктор · 19 стран · 173 наблюдения · <a href="index.html" style="color:#a9b3b6;border-bottom:1px solid rgba(255,255,255,.2)">атлас</a> · <a href="research.html" style="color:#a9b3b6;border-bottom:1px solid rgba(255,255,255,.2)">исследование</a></div>
+    <div class="kicker">3D-конструктор · 19 стран · 173 наблюдения</div>
     <h1>Режим — это объявление. <em>Лицензия — это исполнение.</em></h1>
     <div class="sub">Высота столбца — уровень режима, цвет — его тип. Дуги — связи с внешними узлами, появляются в год события. Крутится мышью, колесо — зум.</div>
   </div>
@@ -175,20 +175,32 @@ mat.color.set('#0d1315'); mat.emissive = mat.emissive || new THREE.Color();
 mat.emissive.set('#04080a'); mat.emissiveIntensity = 0.7;
 globe.pointOfView({lat: 12, lng: 34, altitude: 2.7}, 0);
 
-// hub markers
+// hub markers — каждый подписан городом и страной, чтобы не висел безымянной точкой
+const HUB_LABEL = {
+  'EXT-DUBAI': 'Дубай · ОАЭ · DMCC 2021',
+  'EXT-ADGM': 'Абу-Даби · ОАЭ · ADGM',
+  'EXT-SINGAPORE': 'Сингапур · MAS 2020',
+  'EXT-HONGKONG': 'Гонконг · SFC 2023',
+  'EXT-ZURICH': 'Цюрих · CV VC (отчёты)'
+};
 const HUBDOTS = Object.entries(DATA.hubs).map(([k, v]) => ({
-  lat: v.c[1], lng: v.c[0], r: 0.22, a: 0.004, col: 'rgba(255,255,255,.85)',
-  l: v.name.split(' — ')[0] + (v.opened ? ' · ' + v.opened : ''), name: v.name.split(' — ')[0]
+  lat: v.c[1], lng: v.c[0], r: 0.24, a: 0.004, col: 'rgba(255,255,255,.9)',
+  l: HUB_LABEL[k] || v.name, name: HUB_LABEL[k] || v.name
 }));
 
 // HTML labels so text is crisp and never disappears
 const labelBox = document.createElement('div');
 labelBox.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:4';
 document.body.appendChild(labelBox);
+const ISLANDS = [
+  {code:'MU', lat:-20.16, lng:57.5, label:'Маврикий'},
+  {code:'SC', lat:-4.62, lng:55.45, label:'Сейшелы'}
+];
 const labelEls = {};
-HUBDOTS.forEach(h => {
+HUBDOTS.concat(ISLANDS).forEach(h => {
   const d = document.createElement('div');
-  d.textContent = h.name;
+  const isIsland = !!h.code;
+  if (isIsland) d.textContent = h.label; else d.textContent = h.name;
   d.style.cssText = 'position:absolute;transform:translate(13px,-50%);font-family:ui-monospace,monospace;'
     + 'font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.92);'
     + 'white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 10px rgba(0,0,0,.9);transition:opacity .3s';
@@ -201,7 +213,7 @@ HUBDOTS.forEach(h => {
 function syncLabels(){
   const pov = globe.pointOfView();
   const rad = Math.PI / 180;
-  HUBDOTS.forEach(h => {
+  HUBDOTS.concat(ISLANDS).forEach(h => {
     const p = globe.getScreenCoords(h.lat, h.lng, 0.02);
     const cosD = Math.sin(pov.lat * rad) * Math.sin(h.lat * rad)
                + Math.cos(pov.lat * rad) * Math.cos(h.lat * rad) * Math.cos((h.lng - pov.lng) * rad);
