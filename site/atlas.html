@@ -1328,7 +1328,7 @@ function renderPanelHeat(){
     h+=`<tr data-iso="${c.iso}"><td>${esc(c.ru)}</td>`;
     YEARS.forEach((y,i)=>{
       const v=c.s[i];
-      h+=v==null?'<td class="empty">·</td>':`<td data-y="${y}" style="background:${REG[v].c}">${v}</td>`;
+      h+=v==null?'<td class="empty">·</td>':`<td data-y="${y}" style="background:${REG[v].c};opacity:${hidden.regime.has(v)?0.2:1}">${v}</td>`;
     });
     h+='</tr>';
   });
