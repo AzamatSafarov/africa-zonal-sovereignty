@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": "Zonal Sovereignty Atlas — Africa Crypto Regimes, 2013–2026",
-  "built": "2026-10-23",
-  "verification": "Демонстрационный корпус. Собран из открытых источников, НЕ верифицирован построчно по первоисточникам. См. поле confidence у каждой записи.",
+  "built": "2026-11-29",
+  "verification": "Аудит первоисточников 29.11.2026: 37 несущих записей проверено — 13 подтверждено, 12 уточнено, 5 исправлено, 7 без источника. Остальные записи НЕ верифицированы построчно — см. confidence.",
   "confidence_levels": {
    "sourced": "Есть конкретный источник (закон/регулятор/агентство), указан в source",
    "reported": "Сообщено в медиа или отраслевом обзоре, первоисточник не сверен",
@@ -46,6 +46,14 @@
    "law": "Регуляторный акт",
    "partnership": "Межгосударственное или корпоративное соглашение",
    "funding": "Инвестиционный или отчётный сигнал"
+  },
+  "verified": "v2: исправления по итогам аудита 29.11.2026 (см. CORRECTIONS.md). 109 reported-строк по-прежнему не верифицированы построчно.",
+  "audit": {
+   "date": "2026-11-29",
+   "confirmed": 13,
+   "partly": 12,
+   "wrong": 5,
+   "unverifiable": 7
   }
  },
  "countries": [
@@ -120,12 +128,13 @@
      "year": 2025,
      "regime": "licensing",
      "confidence": "sourced",
-     "note": "ISA 2025: все биржи обязаны иметь лицензию SEC. Quidax, Busha — первые лицензии"
+     "note": "ISA 2025 (подписан 29.03.2025) относит цифровые активы к ценным бумагам. Quidax и Busha получили Approval-in-Principle (ARIP), а НЕ финальную лицензию; финальных лицензий нет ни у одной фирмы."
     },
     {
      "year": 2026,
-     "regime": "licensing",
-     "confidence": "reported"
+     "regime": "drafting",
+     "confidence": "sourced",
+     "note": "Финальных лицензий нет: 9 фирм с AIP. Режим — переходный (drafting), не licensing."
     }
    ],
    "metrics": {
@@ -224,7 +233,7 @@
      "year": 2026,
      "regime": "licensing",
      "confidence": "sourced",
-     "note": "17 мар: проект регламентов; 24 июл: регламенты опубликованы (CBK — платежи/стейблкоины, CMA — биржи). Лицензии ещё не выданы"
+     "note": "Лицензии ещё не выданы (годовой переходный период до 04.11.2026)."
     }
    ],
    "metrics": {
@@ -277,25 +286,27 @@
     },
     {
      "year": 2018,
-     "regime": "sandbox",
+     "regime": "drafting",
      "confidence": "reported",
-     "note": "SARB запускает межбанковский проект Project Khokha"
+     "note": "Project Khokha — PoC расчётов на DLT (янв–апр 2018), не регуляторная песочница для фирм."
     },
     {
      "year": 2019,
-     "regime": "sandbox",
+     "regime": "drafting",
      "confidence": "sourced",
-     "note": "IFWG Crypto Asset Regulatory Working Group — первый официальный регуляторный трек"
+     "note": "IFWG/CAR WG сформирована в начале 2018, консультационный документ — 16.01.2019. Рабочая группа, не песочница."
     },
     {
      "year": 2020,
-     "regime": "sandbox",
-     "confidence": "reported"
+     "regime": "drafting",
+     "confidence": "reported",
+     "note": "IFWG position paper (апр 2020) — политический документ, песочницы не было."
     },
     {
      "year": 2021,
-     "regime": "sandbox",
-     "confidence": "reported"
+     "regime": "drafting",
+     "confidence": "reported",
+     "note": "IFWG финальный position paper (июнь 2021) — политика, не песочница."
     },
     {
      "year": 2022,
@@ -307,7 +318,7 @@
      "year": 2023,
      "regime": "licensing",
      "confidence": "sourced",
-     "note": "1 июн: FSCA открывает лицензирование CASP. Первая работающая система лицензий в Африке"
+     "note": "FSCA открыла лицензирование CASP 01.06.2023. НЕ первая система в Африке: Маврикий (VAITOS, 07.02.2022) и Ботсвана (VAA, 25.02.2022) раньше."
     },
     {
      "year": 2024,
@@ -466,13 +477,13 @@
      "year": 2022,
      "regime": "sandbox",
      "confidence": "sourced",
-     "note": "RDB/BNR запускают регуляторную песочницу для финтеха"
+     "note": "Песочница BNR (Regulation 41/2022 от 13.04.2022), не RDB; общая финтех-песочница, параллельно BNR предупреждал о крипто."
     },
     {
      "year": 2023,
-     "regime": "sandbox",
+     "regime": "drafting",
      "confidence": "sourced",
-     "note": "Virtual Assets Policy 2023 — первая официальная политика"
+     "note": "«Virtual Assets Policy 2023» не существует: BNR выпустил предупреждение (09.02.2023). FATF MER (2024): VA-режима нет."
     },
     {
      "year": 2024,
@@ -487,9 +498,9 @@
     },
     {
      "year": 2026,
-     "regime": "licensing",
+     "regime": "drafting",
      "confidence": "sourced",
-     "note": "5 мая: парламент принимает закон о виртуальных активах 69-0; Закон № 023/2026 от 25 мая, опубликован в Gazette 28 мая, вступил в силу. CMA — регулятор, NBR — со-координатор"
+     "note": "Закон № 023/2026 от 25.05.2026 (Gazette 28.05). Подзаконные акты в разработке, критерии лицензирования не определены — лицензий нет."
     }
    ],
    "metrics": {},
@@ -738,7 +749,7 @@
      "year": 2022,
      "regime": "licensing",
      "confidence": "sourced",
-     "note": "Virtual Assets Act 2022 + Virtual Assets Regulations 2022. NBFIRA — регулятор. Один из первых в Африке"
+     "note": "VAA + Regulations вступили 25.02.2022; лицензирует NBFIRA. Одна из первых в Африке (раньше ЮАР)."
     },
     {
      "year": 2023,
@@ -1020,9 +1031,9 @@
     },
     {
      "year": 2026,
-     "regime": "licensing",
+     "regime": "drafting",
      "confidence": "sourced",
-     "note": "SI 99 of 2026 (10 июня): все компании с виртуальными активами обязаны регистрироваться и платить годовые сборы. Первый выделенный режим"
+     "note": "SI 99/2026 (10.06.2026) — регистрация в FIU по AML/CFT, не лицензирование. Лицензирование SECZ (Finance Act 2025, Part VA) — «в должное время»."
     }
    ],
    "metrics": {},
@@ -1369,7 +1380,7 @@
     25.2048
    ],
    "opened": 2021,
-   "role": "Капитал, лицензирование, релокация африканских основателей. 600+ крипто-компаний к 2024; 123 новых в 2023",
+   "role": "Капитал, лицензирование, релокация африканских основателей. 600+ крипто-компаний к 2024; 129 новых в 2023 (не 123).",
    "role_type": "метрополия"
   },
   {
@@ -1380,8 +1391,8 @@
     103.8198,
     1.3521
    ],
-   "opened": 2013,
-   "role": "Образец лицензионной модели. Принял штаб-квартиру BitX/Luno (2015, $4M от Naspers)",
+   "opened": 2020,
+   "role": "Образец лицензионной модели (Payment Services Act, 28.01.2020). Принял штаб-квартиру BitX/Luno.",
    "role_type": "метрополия"
   },
   {
@@ -1392,8 +1403,8 @@
     114.1095,
     22.3964
    ],
-   "opened": 2025,
-   "role": "Приёмник объёма после ужесточения Сингапура (2025)",
+   "opened": 2023,
+   "role": "Лицензирование VATP/VASP с 01.06.2023.",
    "role_type": "метрополия"
   },
   {
@@ -1448,24 +1459,6 @@
    "label": "Нигерийские основатели переоформляют компании в Дубай после бана CBN 2021",
    "confidence": "reported",
    "source": "отраслевые обзоры"
-  },
-  {
-   "from": "EXT-SINGAPORE",
-   "to": "KE",
-   "year": 2015,
-   "type": "acquisition",
-   "label": "Австралийская биржа Igot приобретает кенийскую Tagpesa и входит на рынок [оператор из Азиатско-Тихоокеанского региона]",
-   "confidence": "sourced",
-   "source": "techcabal"
-  },
-  {
-   "from": "EXT-DUBAI",
-   "to": "GH",
-   "year": 2023,
-   "type": "partnership",
-   "label": "Bybit × DMCC — экосистемное партнёрство, распространение на африканских разработчиков",
-   "confidence": "sourced",
-   "source": "African Leadership Magazine"
   },
   {
    "from": "EXT-ZURICH",
