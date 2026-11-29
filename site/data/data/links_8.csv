@@ -1,9 +1,0 @@
-from,to,year,type,label,confidence,source
-EXT-ADGM,KE,2023,partnership,Venom Foundation (лицензия ADGM) ↔ правительство Кении: MoU о блокчейн-хабе в Найроби,sourced,wearetech.africa / coinspeaker
-ZA,EXT-SINGAPORE,2015,relocation,BitX/Luno переносит штаб-квартиру в Сингапур после $4M от Naspers,sourced,ventureburn / mybroadband
-NG,EXT-DUBAI,2022,relocation,Нигерийские основатели переоформляют компании в Дубай после бана CBN 2021,reported,отраслевые обзоры
-EXT-ZURICH,ZA,2025,funding,CV VC + Absa: главный отчёт о блокчейн-Африке — швейцарский VC производит знание о континенте,sourced,CV VC / Absa Africa Blockchain Report
-EXT-DUBAI,NG,2025,funding,"Нигерия — 33% сделок в блокчейн-сфере Африки, при этом внешний капитал идёт через Залив",reported,techeconomy.ng / CV VC
-SC,GLOBAL,2014,registration,"BitMEX регистрируется на Сейшелах, операции — глобальные; Сейшелы не получают операционного следа",sourced,Wikipedia / cryptoeconomics
-MU,AFRICA,2018,registration,Маврикий продаёт RSL-лицензии африканским и глобальным стартапам как шлюз на континент,sourced,afrivest.org / FSC Mauritius
-CN,ET,2025,mining,Китайские операторы получают майнинг-мощности в Эфиопии (при запрете криптоплатежей),reported,отраслевые обзоры
