@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Zonal Sovereignty Atlas — исследование: волна объявлений без волны лицензий</title>
+<style>
+:root{--paper:#f4f4f1;--ink:#0e0e0e;--ink-2:#3a3a3a;--ink-3:#6e6e6e;--ink-4:#9a9a9a;--rule:#d4d4cf;--rule-2:#bcbcb5;
+--accent:#e8340c;--ok:#1f7a3d;--mid:#8a6d00;--no:#a51c0a;
+--grotesk:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular","Roboto Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--grotesk);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+@media(max-width:640px){.wrap{padding:0 18px}}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.mono,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{border-bottom:2px solid var(--ink)}
+.hd{padding:30px 0 26px;display:grid;grid-template-columns:1fr 300px;gap:40px}
+.hd h1{font-size:clamp(28px,3.6vw,46px);border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:6px}
+.hd .sub{margin-top:16px;font-size:15px;color:var(--ink-2);max-width:62ch}
+.hd aside dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:12.5px}
+.hd aside dt{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.hd aside dd{margin:0}
+@media(max-width:900px){.hd{grid-template-columns:1fr}}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--rule)}
+.strip div{padding:15px 14px 13px 0;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip .v{font-family:var(--mono);font-size:25px;letter-spacing:-.02em;line-height:1.15}
+.strip .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,1fr)}}
+section{border-bottom:1px solid var(--rule);padding:38px 0 34px}
+.sec{display:grid;grid-template-columns:56px 1fr;gap:24px}
+.sec .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em;padding-top:9px}
+.sec h2{font-size:clamp(21px,2.6vw,31px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:74ch}
+.lead{font-size:16.5px;color:var(--ink-2)}
+.sec>*,.grid2>*{min-width:0}
+.tw{overflow-x:auto;max-width:100%;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:13px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+tbody th{font-weight:600}
+.n{text-align:right;padding-right:12px}
+.z{color:var(--ink-4)}
+.tot{color:var(--ink-3)}
+.ok{color:var(--ok)}
+.mid{color:var(--mid)}
+.no{color:var(--no);font-weight:600}
+figure{margin:22px 0 6px}
+figure img{width:100%;border:1px solid var(--rule);background:#fff}
+figcaption{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.03em}
+.note{border-left:3px solid var(--accent);padding:10px 0 10px 16px;margin:18px 0;font-size:13.5px;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+ul{margin:8px 0 12px;padding-left:18px}li{margin-bottom:6px;max-width:70ch}
+footer{padding:26px 0 40px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;display:flex;gap:24px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="hd">
+  <div>
+    <div class="kicker">Исследование · 29.11.2026 · <a href="index.html" style="border:0">← атлас</a></div>
+    <h1>Волна объявлений<br>без волны лицензий</h1>
+    <div class="sub">Как африканские государства перераспределяют суверенитет под крипто-активы: панель 19 стран за 2013–2026, проверка по реестрам регуляторов и измеренный разрыв между объявленным режимом и выданной лицензией.</div>
+  </div>
+  <aside><dl>
+    <dt>Рамка</dt><dd>Graduated sovereignty (A. Ong)</dd>
+    <dt>Панель</dt><dd>19 стран × 2013–2026</dd>
+    <dt>Наблюдений</dt><dd class="n">173</dd>
+    <dt>Метод</dt><dd>ordered logit + FE-тренд</dd>
+    <dt>Аудит</dt><dd>37 несущих записей</dd>
+    <dt>Данные</dt><dd>открытые источники</dd>
+    <dt>Статус</dt><dd>демо-корпус, 65 записей с актом</dd>
+  </dl></aside>
+</div></div></header>
+
+<div class="wrap"><div class="strip">
+  <div><div class="v">+0.18</div><div class="l">пункта шкалы в год</div></div>
+  <div><div class="v">3.5×</div><div class="l">шансы за десятилетие</div></div>
+  <div><div class="v">p = 0.002</div><div class="l">уровень значимости</div></div>
+  <div><div class="v">10/19</div><div class="l">стран в «разработке»</div></div>
+  <div><div class="v">4/7</div><div class="l">закон есть — лицензий нет</div></div>
+</div></div>
+
+<div class="wrap">
+
+<section><div class="sec"><div class="num">01</div><div>
+  <h2>Вопрос</h2>
+  <p class="lead">Африканские государства не отказываются от суверенитета — они конвертируют его: закон действует на всей территории, а лицензия только в анклаве, через который страна подключается к глобальным потокам. Айхва Онг называет это graduated sovereignty.</p>
+  <p>Из рамки следует проверяемое утверждение. Если государство конвертирует суверенитет, то должны расходиться три вещи: где объявлен режим, где идут операции и где зарегистрирована фирма. Расхождение — не побочный эффект, а сам механизм, значит его можно измерить.</p>
+  <p>Здесь измерено первое расхождение — между объявленным режимом и выданной лицензией. Слои операций и регистрации пока описаны качественно; источники для них найдены и проверены (раздел 07).</p>
+</div></div></section>
+
+<section><div class="sec"><div class="num">02</div><div>
+  <h2>Данные</h2>
+  <p>Единица анализа — страна-год. Для каждой пары закодирован режим по шестиступенчатой шкале: <span class="mono">запрет → ограничение → разработка → песочница → лицензирование → открытый</span>. У каждой записи есть флаг достоверности и примечание с формулировкой акта.</p>
+  <div class="note">Панель несбалансирована: в 2013 году всего 3 наблюдения, в 2026 — 19. Поэтому межстрановые средние по годам смещены составом выборки; тренд оценивается внутри стран, где состав не меняется.</div>
+  <div class="tw"><table><thead><tr><th>год</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr></thead><tbody><tr><th>наблюдений</th><td class='n'>3</td><td class='n'>6</td><td class='n'>4</td><td class='n'>7</td><td class='n'>6</td><td class='n'>11</td><td class='n'>14</td><td class='n'>14</td><td class='n'>15</td><td class='n'>18</td><td class='n'>18</td><td class='n'>19</td><td class='n'>19</td><td class='n'>19</td></tr></tbody></table></div>
+  <figcaption>Покрытие панели по годам.</figcaption>
+</div></div></section>
+
+<section><div class="sec"><div class="num">03</div><div>
+  <h2>Метод</h2>
+  <p>Зависимая переменная — ранг, а не число: «песочница» выше «разработки», но нельзя утверждать, что ровно на единицу. Поэтому основная модель — <b>ordered logit</b>: она оценивает пять порогов, режущих скрытую шкалу либеральности на шесть категорий, и один коэффициент на предиктор. Пороги общие для всех стран, то есть модель судит нигерийскую лицензию по тому же правилу, что и южноафриканскую.</p>
+  <p>Параллельно оценивается внутристрановая динамика: регрессия режима на год с фиксированными эффектами по стране и доверительными интервалами, полученными бутстрапом с кластеризацией по стране — при 19 кластерах обычные стандартные ошибки занижены.</p>
+  <div class="tw"><table><thead><tr><th>показатель</th><th class="n">значение</th><th>комментарий</th></tr></thead><tbody>
+    <tr><th>FE-наклон</th><td class="n">+0.177</td><td>пунктов шкалы в год, внутри страны</td></tr>
+    <tr><th>95 % CI (бутстрап, 1000)</th><td class="n">0.108 … 0.250</td><td>все выборки положительны</td></tr>
+    <tr><th>R² (FE)</th><td class="n">0.844</td><td>доля объяснённой дисперсии</td></tr>
+    <tr><th>ordered logit, год</th><td class="n">0.124</td><td>SE 0.040, p = 0.0020</td></tr>
+    <tr><th>OR</th><td class="n">1.13 / год</td><td>3.5× за десятилетие</td></tr>
+    <tr><th>Спирмен, все строки</th><td class="n">ρ = 0.273</td><td>p = 0.0003</td></tr>
+    <tr><th>Спирмен, только «акт»</th><td class="n">ρ = 0.207</td><td>p = 0.099 — направление держится, значимость нет</td></tr>
+  </tbody></table></div>
+</div></div></section>
+
+<section><div class="sec"><div class="num">04</div><div>
+  <h2>Результат 1: волна есть</h2>
+  <p>Внутри каждой страны режим сдвигается вверх примерно на 0.18 пункта шкалы в год — один шаг за 5–6 лет. Из 33 изменений режима 27 направлены вверх и 6 вниз; три страны не менялись вовсе.</p>
+  <figure><img src="img/h1_heatmap_v2.png" alt="Тепловая карта режимов по странам и годам"><figcaption>19 стран × 14 лет. Цвет — режим, число — код шкалы. Север Африки стоит, юг и восток движутся.</figcaption></figure>
+  <div class="grid2">
+    <div>
+      <div class="tw"><table><thead><tr><th>регион</th><th class="n">N</th><th class="n">наклон/год</th><th class="n">p</th><th>значим</th></tr></thead><tbody>
+      <tr><td>Восточная</td><td class='n'>41</td><td class='n'>+0.119</td><td class='n'>0.004</td><td>да</td></tr>
+<tr><td>Южная</td><td class='n'>62</td><td class='n'>+0.109</td><td class='n'>0.079</td><td>нет</td></tr>
+<tr><td>Северная</td><td class='n'>26</td><td class='n'>+0.094</td><td class='n'>0.073</td><td>нет</td></tr>
+<tr><td>Западная</td><td class='n'>44</td><td class='n'>+0.074</td><td class='n'>0.023</td><td>да</td></tr>
+      </tbody></table></div>
+      <figcaption>Наклон по регионам, OLS. При 3–7 странах в регионе это описательная статистика.</figcaption>
+    </div>
+    <div>
+      <div class="tw"><table><thead><tr><th>из \ в</th><th class='n'>запрет</th><th class='n'>ограничение</th><th class='n'>разработка</th><th class='n'>песочница</th><th class='n'>лицензирование</th><th class='n'>открытый</th><th class="n">итого</th></tr></thead><tbody>
+      <tr><th>запрет</th><td class='n'>20</td><td class='n'>3</td><td class='n'>2</td><td class='n z'>0</td><td class='n z'>0</td><td class='n z'>0</td><td class='n tot'>25</td></tr>
+<tr><th>ограничение</th><td class='n'>2</td><td class='n'>58</td><td class='n'>11</td><td class='n z'>0</td><td class='n z'>0</td><td class='n z'>0</td><td class='n tot'>71</td></tr>
+<tr><th>разработка</th><td class='n z'>0</td><td class='n'>1</td><td class='n'>19</td><td class='n'>3</td><td class='n'>3</td><td class='n z'>0</td><td class='n tot'>26</td></tr>
+<tr><th>песочница</th><td class='n z'>0</td><td class='n z'>0</td><td class='n'>2</td><td class='n'>1</td><td class='n'>2</td><td class='n z'>0</td><td class='n tot'>5</td></tr>
+<tr><th>лицензирование</th><td class='n z'>0</td><td class='n z'>0</td><td class='n'>1</td><td class='n z'>0</td><td class='n'>4</td><td class='n'>3</td><td class='n tot'>8</td></tr>
+<tr><th>открытый</th><td class='n z'>0</td><td class='n z'>0</td><td class='n z'>0</td><td class='n z'>0</td><td class='n z'>0</td><td class='n'>19</td><td class='n tot'>19</td></tr>
+      </tbody></table></div>
+      <figcaption>Переходная матрица: сколько раз страна сменила режим за год. «Открытый» — поглощающее состояние: 19 из 19 остались в нём.</figcaption>
+    </div>
+  </div>
+</div></div></section>
+
+<section><div class="sec"><div class="num">05</div><div>
+  <h2>Результат 2: это волна объявлений</h2>
+  <p>В 2026 году распределение выглядит так: <b>10 из 19</b> стран находятся в состоянии «разработка» — закон принят или внесён, работающего лицензирования нет. Ни одной страны в песочнице, одна в лицензировании, четыре в открытом режиме.</p>
+  <div class="tw"><table><thead><tr><th>запрет</th><th>ограничение</th><th>разработка</th><th>песочница</th><th>лицензирование</th><th>открытый</th></tr></thead>
+  <tbody><tr><td class='n'>1</td><td class='n'>3</td><td class='n'>10</td><td class='n'>0</td><td class='n'>1</td><td class='n'>4</td></tr></tbody></table></div>
+  <p>Проверка по реестрам семи юрисдикций с принятым законом:</p>
+  <div class="tw"><table><thead><tr><th>юрисдикция</th><th>правовая рамка</th><th>лицензии выданы</th></tr></thead><tbody>
+  <tr><th>ЮАР</th><td>FSCA CASP, с 01.06.2023</td><td class='ok'>● сотни лицензированных фирм (реестр FSCA)</td></tr>
+<tr><th>Сейшелы</th><td>VASP Act 2024</td><td class='ok'>● 1 полная лицензия + 8 на рассмотрении</td></tr>
+<tr><th>Маврикий</th><td>VAITOS, в силе 07.02.2022</td><td class='mid'>◐ реестр открыт; число не выгружено</td></tr>
+<tr><th>Нигерия</th><td>ISA 2025</td><td class='no'>○ 0 — только approval-in-principle (9 фирм)</td></tr>
+<tr><th>Кения</th><td>VASP Act № 20/2025, с 04.11.2025</td><td class='no'>○ 0 — переходный период до 04.11.2026</td></tr>
+<tr><th>Руанда</th><td>Закон 023/2026</td><td class='no'>○ 0 — подзаконные акты в разработке</td></tr>
+<tr><th>Зимбабве</th><td>SI 99/2026</td><td class='no'>○ 0 — регистрация в FIU, не лицензия</td></tr>
+  </tbody></table></div>
+  <div class="note">Читать так: закон есть у всех семи, лицензии — у двух подтверждённо, у одной частично, у четырёх нет. Разрыв между «объявлено» и «выдано» и есть измеренная форма graduated sovereignty. Число лицензий ЮАР взято из агрегатора реестра FSCA и требует сверки с самой выгрузкой.</div>
+</div></div></section>
+
+<section><div class="sec"><div class="num">06</div><div>
+  <h2>Результат 3: необратимости нет</h2>
+  <p>Шесть откатов за 14 лет: Камерун (2022, ограничение → запрет), Эфиопия (2023, разработка → ограничение), Нигерия (2021, запрет после циркуляра ЦБ), Руанда (2023 и 2025, песочница → разработка) и Нигерия 2026 — перекодирована из лицензирования в разработку, потому что финальных лицензий ни у одной фирмы нет.</p>
+  <p>Последний случай — главный: один и тот же факт «закон принят» может означать и либерализацию, и её имитацию. Различает их только реестр.</p>
+  <figure><img src="img/h1_trend_v2.png" alt="Средний балл режима по годам"><figcaption>Средний балл по годам — с оговоркой: покрытие панели растёт с 3 до 19, кривая смещена составом. Тренд оценён внутри стран.</figcaption></figure>
+</div></div></section>
+
+<section><div class="sec"><div class="num">07</div><div>
+  <h2>Аудит и правки</h2>
+  <p>37 несущих записей проверены по первоисточникам: <b>13 подтверждено, 12 уточнено, 5 исправлено, 7 без источника</b>. Журнал правок опубликован в репозитории; данные на карте обновлены.</p>
+  <div class="tw"><table><thead><tr><th>запись</th><th>что было</th><th>что не так</th><th>что сделано</th></tr></thead><tbody>
+  <tr><th>Руанда 2023</th><td>«Virtual Assets Policy 2023»</td><td>Такой политики не существует: BNR выпустил предупреждение 09.02.2023, FATF MER 2024 подтверждает отсутствие VA-режима</td><td>перекодировано в «разработку»</td></tr>
+<tr><th>ЮАР 2023</th><td>«первая работающая система лицензий в Африке»</td><td>Маврикий (VAITOS, 07.02.2022) и Ботсвана (VAA, 25.02.2022) раньше</td><td>формулировка исправлена</td></tr>
+<tr><th>Нигерия 2025</th><td>Quidax и Busha — «первые лицензии»</td><td>Это approval-in-principle; SEC прямо пишет, что это не финальная лицензия</td><td>формулировка исправлена</td></tr>
+<tr><th>Гонконг</th><td>хаб «открылся в 2025»</td><td>Режим VATP/VASP действует с 01.06.2023</td><td>дата исправлена</td></tr>
+<tr><th>Сингапур</th><td>хаб «с 2013»</td><td>Крипто-лицензирование — Payment Services Act, в силе 28.01.2020</td><td>дата исправлена</td></tr>
+  </tbody></table></div>
+</div></div></section>
+
+<section><div class="sec"><div class="num">08</div><div>
+  <h2>Ограничения</h2>
+  <ul>
+    <li><b>Покрытие растёт</b> с 3 до 19 наблюдений: межстрановые средние по годам смещены, доверять можно внутристрановой динамике.</li>
+    <li><b>109 из 173 строк опираются на медиа.</b> На подвыборке записей с конкретным актом направление тренда сохраняется, но значимость теряется (ρ = 0.207, p = 0.099).</li>
+    <li><b>Кодировал один человек</b>, интеркодерной проверки нет; ординальная шкала предполагает упорядоченность, но не равенство расстояний.</li>
+    <li><b>Нет ковариат:</b> режим валютного курса, контроль капитала, тип политического режима — то, что в кросс-страновых работах объясняет запреты.</li>
+    <li><b>Отбор стран:</b> 19 — это страны, о которых пишут, а не вся Африка.</li>
+  </ul>
+</div></div></section>
+
+<section><div class="sec"><div class="num">09</div><div>
+  <h2>Что дальше</h2>
+  <p>Три шага по возрастанию цены. Первый: прикрутить к панели «число выданных лицензий на страну-год» — это превращает тест тренда в тест разрыва по всей панели. Второй: слить бесплатные ковариаты (WDI, IMF AREAAR, V-Dem) и переоценить модель. Третий: добрать слой операций (Chainalysis, CV VC/Absa, World Bank RPW) и слой регистрации (реестры лицензий, FATF MER) — тогда разрыв считается по трём слоям, а не по одному.</p>
+  <h3 style="margin-top:22px;font-size:15px">Источники</h3>
+  <ul><li><a href='https://www.fsca.co.za/' target='_blank' rel='noopener'>FSCA, ЮАР — реестр CASP</a></li>
+<li><a href='https://www.fscmauritius.org/en/being-supervised/register-of-licensees' target='_blank' rel='noopener'>FSC Маврикий — реестр лицензиатов</a></li>
+<li><a href='https://fsaseychelles.sc/vasp/licensed-vasps' target='_blank' rel='noopener'>FSA Сейшелы — список VASP</a></li>
+<li><a href='https://sec.gov.ng/fintech-and-innovation-hub-finport/registered-fintech-operators/' target='_blank' rel='noopener'>SEC Нигерия — ARIP</a></li>
+<li><a href='https://licensees.cma.or.ke/' target='_blank' rel='noopener'>CMA Кения — лицензиаты</a></li>
+<li><a href='https://www.cma.rw/news-publications/press-center/' target='_blank' rel='noopener'>CMA Руанда — проект регламентов</a></li>
+<li><a href='https://www.fiu.co.zw/' target='_blank' rel='noopener'>FIU Зимбабве — SI 99/2026</a></li>
+<li><a href='https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/7th-targeted-update-on-implementation-fatf-standards-vas-vasps-2026.pdf.coredownload.pdf' target='_blank' rel='noopener'>FATF — 7th Targeted Update (VA/VASP)</a></li>
+<li><a href='https://www.chainalysis.com/blog/2025-global-crypto-adoption-index/' target='_blank' rel='noopener'>Chainalysis — Global Crypto Adoption Index</a></li>
+<li><a href='https://cib.absa.africa/' target='_blank' rel='noopener'>CV VC + Absa — African Blockchain Report</a></li>
+<li><a href='https://remittanceprices.worldbank.org/data-download' target='_blank' rel='noopener'>World Bank — Remittance Prices Worldwide</a></li></ul>
+</div></div></section>
+
+</div>
+
+<footer><div class="wrap" style="display:flex;gap:26px;flex-wrap:wrap">
+  <span>Zonal Sovereignty Atlas · исследовательский корпус</span>
+  <span>29.11.2026</span>
+  <span><a href="index.html" style="border:0">атлас</a></span>
+  <span><a href="https://github.com/AzamatSafarov/africa-zonal-sovereignty" target="_blank" rel="noopener" style="border:0">репозиторий</a></span>
+</div></footer>
+
+</body></html>
