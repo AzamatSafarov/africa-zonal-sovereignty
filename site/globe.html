@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D-конструктор · крипто-режимы Африки 2013–2026</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.0/dist/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<style>
+:root{
+  --bg:#0b0d0e; --bg2:#12181a; --ink:#f2f4f4; --ink-2:#a9b3b6; --ink-3:#6f7c80;
+  --rule:rgba(255,255,255,.12);
+  --accent:#ff5a36;
+  --r0:#7d1a10; --r1:#c25e00; --r2:#b89500; --r3:#5f8a00; --r4:#1f9a4d; --r5:#12a39a;
+  --mono:ui-monospace,"SFMono-Regular","Roboto Mono",Consolas,monospace;
+  --grot:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#162124 0%,var(--bg) 55%);color:var(--ink);
+ font-family:var(--grot);overflow:hidden;-webkit-font-smoothing:antialiased}
+#globe{position:fixed;inset:0}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+.hud{position:fixed;pointer-events:none;z-index:5}
+.hud *{pointer-events:auto}
+
+.top{top:0;left:0;right:0;padding:22px 26px 0;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+h1{margin:6px 0 0;font-size:clamp(17px,2vw,24px);font-weight:700;letter-spacing:-.02em;line-height:1.1;max-width:34ch}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{margin-top:8px;font-size:12.5px;color:var(--ink-2);max-width:44ch;line-height:1.45}
+.yearbox{text-align:right}
+.year{font-family:var(--mono);font-size:clamp(38px,6vw,64px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.yearnav{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.yearnav button{background:transparent;border:1px solid var(--rule);color:var(--ink-2);font-family:var(--mono);
+ font-size:10px;padding:4px 7px;cursor:pointer;letter-spacing:.06em}
+.yearnav button:hover{border-color:var(--accent);color:var(--accent)}
+
+.bottom{left:0;right:0;bottom:0;padding:0 26px 18px;display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:end}
+.controls{background:linear-gradient(180deg,rgba(11,13,14,0) 0%,rgba(11,13,14,.86) 40%);padding-top:24px}
+.row{display:flex;align-items:center;gap:14px}
+.play{width:38px;height:38px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;
+ font-size:13px;display:grid;place-items:center}
+.play:hover{border-color:var(--accent);color:var(--accent)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-5px;border-radius:50%;
+ background:var(--accent);border:0}
+input[type=range]::-moz-range-track{height:1px;background:var(--rule)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--accent)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--ink-3);margin-top:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;display:inline-block}
+
+.counter{font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--ink-2)}
+.counter b{color:var(--ink);font-size:15px;font-weight:600}
+.counter .bar{height:4px;background:rgba(255,255,255,.08);margin:6px 0 10px;position:relative}
+.counter .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);transition:width .5s ease}
+
+.card{position:fixed;top:110px;right:26px;width:310px;background:rgba(14,19,20,.94);border:1px solid var(--rule);
+ padding:16px 16px 14px;z-index:8;display:none;backdrop-filter:blur(6px)}
+.card.on{display:block}
+.card .x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:15px}
+.card h3{margin:0 0 2px;font-size:19px;letter-spacing:-.02em}
+.card .meta{font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.card .regime{margin:10px 0 4px;font-family:var(--mono);font-size:11px}
+.card .note{font-size:12.5px;color:var(--ink-2);line-height:1.45;margin-top:8px;max-height:132px;overflow:auto}
+.card .conf{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+ text-transform:uppercase;border:1px solid var(--rule);padding:3px 6px;color:var(--ink-3)}
+.spark{margin-top:10px}
+.hint{position:fixed;left:26px;bottom:150px;font-family:var(--mono);font-size:10px;color:var(--ink-3);letter-spacing:.06em;z-index:6}
+@media(max-width:860px){
+  .bottom{grid-template-columns:1fr}
+  .card{right:12px;left:12px;width:auto;top:auto;bottom:190px}
+  .hint{display:none}
+  .top{padding:14px 14px 0}
+}
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<div class="vignette"></div>
+
+<div class="hud top">
+  <div>
+    <div class="kicker">3D-конструктор · 19 стран · 173 наблюдения · <a href="index.html" style="color:#a9b3b6;border-bottom:1px solid rgba(255,255,255,.2)">атлас</a> · <a href="research.html" style="color:#a9b3b6;border-bottom:1px solid rgba(255,255,255,.2)">исследование</a></div>
+    <h1>Режим — это объявление. <em>Лицензия — это исполнение.</em></h1>
+    <div class="sub">Высота столбца — уровень режима, цвет — его тип. Дуги — связи с внешними узлами, появляются в год события. Крутится мышью, колесо — зум.</div>
+  </div>
+  <div class="yearbox">
+    <div class="year" id="year">2026</div>
+    <div class="yearnav">
+      <button data-jump="2013">2013</button>
+      <button data-jump="2018">2018</button>
+      <button data-jump="2022">2022</button>
+      <button data-jump="2026">2026</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="card">
+  <button class="x" id="cardx">×</button>
+  <div class="meta" id="cMeta">—</div>
+  <h3 id="cName">—</h3>
+  <div class="regime" id="cRegime">—</div>
+  <div class="spark" id="cSpark"></div>
+  <div class="note" id="cNote"></div>
+  <div class="conf" id="cConf"></div>
+</div>
+
+<div class="hint">клик по стране — карточка · ← → год · пробел — проигрывание</div>
+
+<div class="hud bottom">
+  <div class="controls">
+    <div class="row">
+      <button class="play" id="play">▶</button>
+      <input type="range" id="slider" min="2013" max="2026" step="1" value="2026" aria-label="год">
+    </div>
+    <div class="ticks"><span>2013</span><span>2016</span><span>2019</span><span>2022</span><span>2026</span></div>
+    <div class="legend">
+      <span><i style="background:var(--r0)"></i>запрет</span>
+      <span><i style="background:var(--r1)"></i>ограничение</span>
+      <span><i style="background:var(--r2)"></i>разработка</span>
+      <span><i style="background:var(--r3)"></i>песочница</span>
+      <span><i style="background:var(--r4)"></i>лицензирование</span>
+      <span><i style="background:var(--r5)"></i>открытый</span>
+    </div>
+  </div>
+  <div class="counter">
+    <div>в «разработке» <b id="cDraft">—</b></div>
+    <div class="bar"><i id="cDraftBar" style="width:0"></i></div>
+    <div>лицензирование + открытый <b id="cOpen">—</b></div>
+    <div class="bar"><i id="cOpenBar" style="width:0"></i></div>
+    <div style="margin-top:6px;color:var(--ink-3)">связей активно <b id="cEdges">—</b></div>
+  </div>
+</div>
+
+<script>
+const DATA = {"countries":{"NG":{"name":"Nigeria","ru":"Нигерия","hub":[3.3792,6.5244],"city":"Lagos","tl":{"2014":{"s":1,"r":"restrictive","n":"","c":"reported"},"2016":{"s":1,"r":"restrictive","n":"","c":"reported"},"2017":{"s":1,"r":"restrictive","n":"","c":"reported"},"2018":{"s":1,"r":"restrictive","n":"","c":"reported"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":0,"r":"prohibitive","n":"5 фев: циркуляр CBN — банкам запрещено обслуживать крипто-биржи","c":"sourced"},"2022":{"s":0,"r":"prohibitive","n":"","c":"sourced"},"2023":{"s":2,"r":"drafting","n":"Дек: CBN снимает запрет на банковские операции; ISA 2023 относит цифровые активы к ценным бумагам","c":"sourced"},"2024":{"s":3,"r":"sandbox","n":"Авг: SEC запускает ARIP — первая когорта площадок в песочнице","c":"sourced"},"2025":{"s":4,"r":"licensing","n":"ISA 2025 (подписан 29.03.2025) относит цифровые активы к ценным бумагам. Quidax и Busha получили Approval-in-Principle (ARIP), а НЕ финальную лицензию; финальных лицензий нет ни у одной фирмы.","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"Финальных лицензий нет: 9 фирм с AIP. Режим — переходный (drafting), не licensing.","c":"sourced"}}},"KE":{"name":"Kenya","ru":"Кения","hub":[36.8219,-1.2921],"city":"Nairobi","tl":{"2013":{"s":1,"r":"restrictive","n":"9 июля: Kipochi — первый крипто-продукт в Африке (биткоин-кошелёк + M-Pesa)","c":"sourced"},"2014":{"s":1,"r":"restrictive","n":"","c":"reported"},"2015":{"s":1,"r":"restrictive","n":"CBK предупреждение о виртуальных валютах","c":"sourced"},"2016":{"s":1,"r":"restrictive","n":"","c":"reported"},"2017":{"s":1,"r":"restrictive","n":"","c":"reported"},"2018":{"s":1,"r":"restrictive","n":"CBK запрещает банкам обслуживать крипто (циркуляр)","c":"reported"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"","c":"reported"},"2022":{"s":2,"r":"drafting","n":"Проект политики по цифровым активам; CMA получает мандат","c":"reported"},"2023":{"s":2,"r":"drafting","n":"Май: партнёрство с Venom Foundation (ADGM, Абу-Даби) — строительство блокчейн-хаба в Найроби","c":"sourced"},"2024":{"s":2,"r":"drafting","n":"","c":"reported"},"2025":{"s":4,"r":"licensing","n":"4 апр внесён VASP Bill; 13 окт принят парламентом; 15 окт assent; вступил 4 ноя 2025","c":"sourced"},"2026":{"s":4,"r":"licensing","n":"Лицензии ещё не выданы (годовой переходный период до 04.11.2026).","c":"sourced"}}},"ZA":{"name":"South Africa","ru":"ЮАР","hub":[18.4241,-33.9249],"city":"Cape Town","tl":{"2013":{"s":1,"r":"restrictive","n":"BitX основан в Стелленбоше (позже Luno)","c":"sourced"},"2014":{"s":1,"r":"restrictive","n":"SARB публичное предупреждение, но без запрета","c":"reported"},"2015":{"s":1,"r":"restrictive","n":"BitX привлекает $4 млн от Naspers; штаб-квартира → Сингапур","c":"sourced"},"2016":{"s":1,"r":"restrictive","n":"","c":"reported"},"2017":{"s":1,"r":"restrictive","n":"","c":"reported"},"2018":{"s":2,"r":"drafting","n":"Project Khokha — PoC расчётов на DLT (янв–апр 2018), не регуляторная песочница для фирм.","c":"reported"},"2019":{"s":2,"r":"drafting","n":"IFWG/CAR WG сформирована в начале 2018, консультационный документ — 16.01.2019. Рабочая группа, не песочница.","c":"sourced"},"2020":{"s":2,"r":"drafting","n":"IFWG position paper (апр 2020) — политический документ, песочницы не было.","c":"reported"},"2021":{"s":2,"r":"drafting","n":"IFWG финальный position paper (июнь 2021) — политика, не песочница.","c":"reported"},"2022":{"s":2,"r":"drafting","n":"19 окт: FSCA объявляет крипто-активы финансовым продуктом по FAIS","c":"sourced"},"2023":{"s":4,"r":"licensing","n":"FSCA открыла лицензирование CASP 01.06.2023. НЕ первая система в Африке: Маврикий (VAITOS, 07.02.2022) и Ботсвана (VAA, 25.02.2022) раньше.","c":"sourced"},"2024":{"s":5,"r":"open","n":"На 10 дек: 248 заявок, 248 рассмотрено, лицензии выдаются. Крупнейший формальный крипто-рынок Африки","c":"sourced"},"2025":{"s":5,"r":"open","n":"~300 из 512 заявок одобрено; 81 расследование по нелицензированной деятельности","c":"sourced"},"2026":{"s":5,"r":"open","n":"Открытие национальной платёжной системы для небанковских участников","c":"reported"}}},"GH":{"name":"Ghana","ru":"Гана","hub":[-0.187,5.6037],"city":"Accra","tl":{"2013":{"s":1,"r":"restrictive","n":"","c":"reported"},"2014":{"s":1,"r":"restrictive","n":"","c":"reported"},"2015":{"s":1,"r":"restrictive","n":"","c":"reported"},"2016":{"s":1,"r":"restrictive","n":"","c":"reported"},"2017":{"s":1,"r":"restrictive","n":"","c":"reported"},"2018":{"s":1,"r":"restrictive","n":"BoG предупреждение против крипто","c":"sourced"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"BoG анонсирует планы по eCedi (CBDC)","c":"reported"},"2022":{"s":1,"r":"restrictive","n":"","c":"reported"},"2023":{"s":2,"r":"drafting","n":"Проект VASP Bill внесён; публичные консультации","c":"sourced"},"2024":{"s":2,"r":"drafting","n":"","c":"reported"},"2025":{"s":2,"r":"drafting","n":"Принят Virtual Asset Service Providers Act, 2025 (Act 1154). BoG создаёт полноценный департамент, но лицензии ещё не выдаются","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"Авг: BoG заявляет о полной операционализации к 2027. На дек 2026 — окна лицензирования всё ещё нет","c":"sourced"}}},"RW":{"name":"Rwanda","ru":"Руанда","hub":[30.0619,-1.9441],"city":"Kigali","tl":{"2018":{"s":1,"r":"restrictive","n":"NBR предупреждает против крипто","c":"reported"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":2,"r":"drafting","n":"NBR исследует CBDC; Национальный банк изучает цифровой франк","c":"reported"},"2022":{"s":3,"r":"sandbox","n":"Песочница BNR (Regulation 41/2022 от 13.04.2022), не RDB; общая финтех-песочница, параллельно BNR предупреждал о крипто.","c":"sourced"},"2023":{"s":2,"r":"drafting","n":"«Virtual Assets Policy 2023» не существует: BNR выпустил предупреждение (09.02.2023). FATF MER (2024): VA-режима нет.","c":"sourced"},"2024":{"s":3,"r":"sandbox","n":"","c":"reported"},"2025":{"s":2,"r":"drafting","n":"Законопроект о виртуальных активах в разработке","c":"reported"},"2026":{"s":2,"r":"drafting","n":"Закон № 023/2026 от 25.05.2026 (Gazette 28.05). Подзаконные акты в разработке, критерии лицензирования не определены — лицензий нет.","c":"sourced"}}},"ET":{"name":"Ethiopia","ru":"Эфиопия","hub":[38.7469,9.025],"city":"Addis Ababa","tl":{"2022":{"s":2,"r":"drafting","n":"Майнинг биткоина начинает допускаться на государственные энергомощности","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"Proclamation No. 1282/2023 — поправка к платёжным системам","c":"sourced"},"2024":{"s":1,"r":"restrictive","n":"Proclamation No. 1359/2024 — криптоплатежи прямо запрещены; NBE получает мандат. НО майнинг лицензируется","c":"sourced"},"2025":{"s":1,"r":"restrictive","n":"Тендеры на майнинг-мощности для иностранных операторов (в т.ч. из Китая)","c":"reported"},"2026":{"s":1,"r":"restrictive","n":"Фев: публичное уведомление NBE против P2P-операций с привязкой к быру. Двойной режим зафиксирован окончательно","c":"sourced"}}},"MU":{"name":"Mauritius","ru":"Маврикий","hub":[57.5012,-20.1654],"city":"Port Louis","tl":{"2016":{"s":3,"r":"sandbox","n":"Regulatory Sandbox Licence (RSL) разработан — один из первых в Африке","c":"sourced"},"2018":{"s":3,"r":"sandbox","n":"RSL включён в бюджет 2018/19; SelfKey — первая лицензия (янв 2018). Страна позиционируется как блокчейн-хаб","c":"sourced"},"2019":{"s":4,"r":"licensing","n":"Financial Services (Custodian Services — Digital Asset) Rules 2019: FSC начинает лицензировать VASP с 2019","c":"sourced"},"2021":{"s":4,"r":"licensing","n":"Virtual Asset and Initial Token Offering Services Act (VAITOS)","c":"sourced"},"2022":{"s":5,"r":"open","n":"7 фев: VAITOS вступает в силу. Маврикий — первый в Африке режим с законом о токенизации","c":"sourced"},"2023":{"s":5,"r":"open","n":"","c":"reported"},"2024":{"s":5,"r":"open","n":"","c":"reported"},"2025":{"s":5,"r":"open","n":"","c":"reported"},"2026":{"s":5,"r":"open","n":"","c":"reported"}}},"SC":{"name":"Seychelles","ru":"Сейшелы","hub":[55.4518,-4.6191],"city":"Victoria","tl":{"2014":{"s":5,"r":"open","n":"BitMEX (HDR Global Trading Ltd) зарегистрирован на Сейшелах по International Business Companies Act","c":"sourced"},"2015":{"s":5,"r":"open","n":"","c":"reported"},"2016":{"s":5,"r":"open","n":"BitMEX изобретает perpetual swap — инструмент становится глобальным стандартом","c":"sourced"},"2017":{"s":5,"r":"open","n":"","c":"reported"},"2018":{"s":5,"r":"open","n":"","c":"reported"},"2019":{"s":5,"r":"open","n":"","c":"reported"},"2020":{"s":5,"r":"open","n":"","c":"reported"},"2021":{"s":5,"r":"open","n":"Обвинения против основателей BitMEX по Bank Secrecy Act (США)","c":"reported"},"2022":{"s":5,"r":"open","n":"","c":"reported"},"2023":{"s":5,"r":"open","n":"","c":"reported"},"2024":{"s":5,"r":"open","n":"BitMEX признаёт вину по Bank Secrecy Act","c":"sourced"},"2025":{"s":5,"r":"open","n":"","c":"reported"},"2026":{"s":5,"r":"open","n":"BitMEX закрывает рынки 23 сентября 2026 после 11 лет","c":"sourced"}}},"BW":{"name":"Botswana","ru":"Ботсвана","hub":[25.908,-24.6282],"city":"Gaborone","tl":{"2014":{"s":1,"r":"restrictive","n":"Satoshi Centre основан (Alakanani Itireleng) — один из первых образовательных крипто-центров Африки","c":"sourced"},"2019":{"s":2,"r":"drafting","n":"","c":"reported"},"2020":{"s":2,"r":"drafting","n":"","c":"reported"},"2021":{"s":2,"r":"drafting","n":"","c":"reported"},"2022":{"s":4,"r":"licensing","n":"VAA + Regulations вступили 25.02.2022; лицензирует NBFIRA. Одна из первых в Африке (раньше ЮАР).","c":"sourced"},"2023":{"s":4,"r":"licensing","n":"","c":"reported"},"2024":{"s":4,"r":"licensing","n":"","c":"reported"},"2025":{"s":5,"r":"open","n":"","c":"reported"},"2026":{"s":5,"r":"open","n":"Крипто легально под NBFIRA VASP-лицензией; не законное платёжное средство","c":"sourced"}}},"TZ":{"name":"Tanzania","ru":"Танзания","hub":[39.2083,-6.7924],"city":"Dar es Salaam","tl":{"2019":{"s":0,"r":"prohibitive","n":"12 ноя: Bank of Tanzania публичное уведомление против виртуальных валют","c":"sourced"},"2020":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2021":{"s":0,"r":"prohibitive","n":"Ноя: CBR предупреждает против крипто","c":"sourced"},"2022":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":1,"r":"restrictive","n":"Finance Act 2024: вводится withholding tax на цифровые активы с 1 июля 2024 — крипта признана налоговым объектом","c":"sourced"},"2025":{"s":1,"r":"restrictive","n":"AML Act Cap. 423 распространён на VASP","c":"reported"},"2026":{"s":2,"r":"drafting","n":"Управляющий BoT Эммануэль Тутуба объявляет о разработке формального регулирования крипто и стейблкоинов","c":"sourced"}}},"MA":{"name":"Morocco","ru":"Марокко","hub":[-7.5898,33.5731],"city":"Casablanca","tl":{"2017":{"s":0,"r":"prohibitive","n":"Ноя: Office des Changes + Bank Al-Maghrib + Минэкономики — запрет крипто-транзакций, де-факто запрет","c":"sourced"},"2018":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2019":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2020":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2021":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2022":{"s":0,"r":"prohibitive","n":"При этом Марокко входит в топ-20 по adoption — теневой рынок растёт","c":"reported"},"2023":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2024":{"s":2,"r":"drafting","n":"BAM готовит проект закона о крипто-активах","c":"sourced"},"2025":{"s":2,"r":"drafting","n":"Bill 42.25 внесён в парламент — исторический разворот; Марокко 24-е в мире по adoption (2025)","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"Июль: BAM подтверждает прогресс по закону. Формально запрет 2017 ещё в силе — противоречие зафиксировано","c":"sourced"}}},"EG":{"name":"Egypt","ru":"Египет","hub":[31.2357,30.0444],"city":"Cairo","tl":{"2020":{"s":0,"r":"prohibitive","n":"Закон о ЦБ № 194/2020, ст. 206 — прямой запрет выпуска, торговли, продвижения крипто; уголовная ответственность без одобрения CBE","c":"sourced"},"2021":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2022":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2023":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2024":{"s":0,"r":"prohibitive","n":"Март: девальвация фунта (−40%), интерес к крипто растёт вопреки запрету","c":"sourced"},"2025":{"s":0,"r":"prohibitive","n":"Египет 26-й в мире по adoption — при действующем уголовном запрете","c":"sourced"},"2026":{"s":0,"r":"prohibitive","n":"","c":"reported"}}},"ZW":{"name":"Zimbabwe","ru":"Зимбабве","hub":[31.0522,-17.8252],"city":"Harare","tl":{"2018":{"s":0,"r":"prohibitive","n":"RBZ запрещает банкам обслуживать крипто-биржи","c":"reported"},"2019":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"","c":"reported"},"2022":{"s":1,"r":"restrictive","n":"","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":1,"r":"restrictive","n":"Апр: введён ZiG — золотообеспеченная национальная валюта (SI 60 of 2024)","c":"sourced"},"2025":{"s":2,"r":"drafting","n":"Finance Act No. 7 of 2025 вводит лицензирование крипто-бизнеса","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"SI 99/2026 (10.06.2026) — регистрация в FIU по AML/CFT, не лицензирование. Лицензирование SECZ (Finance Act 2025, Part VA) — «в должное время».","c":"sourced"}}},"ZM":{"name":"Zambia","ru":"Замбия","hub":[28.3228,-15.3875],"city":"Lusaka","tl":{"2024":{"s":1,"r":"restrictive","n":"BoZ Strategy 2024-2027 — первый формальный трек по цифровым активам","c":"sourced"},"2025":{"s":1,"r":"restrictive","n":"","c":"reported"},"2026":{"s":2,"r":"drafting","n":"VASP обязаны регистрироваться в Bank of Zambia; выделенного закона ещё нет","c":"sourced"}}},"UG":{"name":"Uganda","ru":"Уганда","hub":[32.5825,0.3476],"city":"Kampala","tl":{"2022":{"s":1,"r":"restrictive","n":"Банк Уганды предупреждает против крипто","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":1,"r":"restrictive","n":"Kampala Blockchain Summit — отраслевой подъём","c":"reported"},"2025":{"s":2,"r":"drafting","n":"Bank of Uganda представляет шестикомпонентный регуляторный блупринт для виртуальных активов на Kampala Blockchain Summit","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"Пакет законов о виртуальных активах готовится. Лицензированным платёжным провайдерам запрещено обслуживать крипто","c":"sourced"}}},"SN":{"name":"Senegal","ru":"Сенегал","hub":[-17.4677,14.7167],"city":"Dakar","tl":{"2016":{"s":1,"r":"restrictive","n":"BCEAO предупреждение по крипто в зоне UEMOA","c":"reported"},"2018":{"s":1,"r":"restrictive","n":"Закон № 2018-03 (AML/CFT) — покрытие крипто через AML","c":"sourced"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"","c":"reported"},"2022":{"s":1,"r":"restrictive","n":"BCEAO заявляет, что крипто не является законным платёжным средством в UEMOA","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":2,"r":"drafting","n":"BCEAO разрабатывает региональную рамку для крипто и стейблкоинов","c":"reported"},"2025":{"s":2,"r":"drafting","n":"Выделенного законодательства нет; страна в рамках BCEAO","c":"sourced"},"2026":{"s":2,"r":"drafting","n":"Инструкция BCEAO № 008-05-2015 покрывает e-money; региональная рамка в разработке для всех 8 стран UEMOA","c":"sourced"}}},"CM":{"name":"Cameroon","ru":"Камерун","hub":[9.7679,4.0511],"city":"Douala","tl":{"2019":{"s":1,"r":"restrictive","n":"BEAC предупреждение по виртуальным активам в зоне CEMAC","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"","c":"reported"},"2022":{"s":0,"r":"prohibitive","n":"Май: BEAC выпускает коммуникé CEMAC, запрещающее все операции с виртуальными активами","c":"sourced"},"2023":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2024":{"s":0,"r":"prohibitive","n":"","c":"reported"},"2025":{"s":0,"r":"prohibitive","n":"При этом P2P через мобильные деньги активен; лицензированных бирж нет","c":"reported"},"2026":{"s":1,"r":"restrictive","n":"Де-факто запрет для бизнеса (только XAF законное средство), но владение для физлиц не криминализовано","c":"sourced"}}},"MZ":{"name":"Mozambique","ru":"Мозамбик","hub":[32.5732,-25.9692],"city":"Maputo","tl":{"2022":{"s":1,"r":"restrictive","n":"Banco de Moçambique предупреждение","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":1,"r":"restrictive","n":"","c":"reported"},"2025":{"s":2,"r":"drafting","n":"","c":"reported"},"2026":{"s":2,"r":"drafting","n":"Крипто легально к владению; провайдеры обязаны регистрироваться. Выделенного закона нет","c":"sourced"}}},"TN":{"name":"Tunisia","ru":"Тунис","hub":[10.1815,36.8065],"city":"Tunis","tl":{"2018":{"s":1,"r":"restrictive","n":"","c":"reported"},"2019":{"s":1,"r":"restrictive","n":"","c":"reported"},"2020":{"s":1,"r":"restrictive","n":"","c":"reported"},"2021":{"s":1,"r":"restrictive","n":"","c":"reported"},"2022":{"s":1,"r":"restrictive","n":"BCT анонсирует изучение e-dinar","c":"reported"},"2023":{"s":1,"r":"restrictive","n":"","c":"reported"},"2024":{"s":1,"r":"restrictive","n":"","c":"reported"},"2025":{"s":1,"r":"restrictive","n":"52-е место в Global Crypto Adoption Index 2025","c":"sourced"},"2026":{"s":1,"r":"restrictive","n":"","c":"reported"}}}},"hubs":{"EXT-DUBAI":{"name":"Dubai — DMCC Crypto Centre","c":[55.2708,25.2048],"opened":2021},"EXT-SINGAPORE":{"name":"Singapore — MAS","c":[103.8198,1.3521],"opened":2020},"EXT-HONGKONG":{"name":"Hong Kong","c":[114.1095,22.3964],"opened":2023},"EXT-ZURICH":{"name":"Zurich — Crypto Valley (CV VC)","c":[8.5417,47.3769],"opened":2017},"EXT-ADGM":{"name":"Abu Dhabi — ADGM","c":[54.3773,24.4539],"opened":2015}},"edges":[{"a":"EXT-ADGM","b":"KE","y":2023,"t":"partnership","l":"Venom Foundation (лицензия ADGM) ↔ правительство Кении: MoU о блокчейн-хабе в Найроби","s":"wearetech.africa / coinspeaker","c":"sourced","from":[54.3773,24.4539],"to":[36.8219,-1.2921]},{"a":"ZA","b":"EXT-SINGAPORE","y":2015,"t":"relocation","l":"BitX/Luno переносит штаб-квартиру в Сингапур после $4M от Naspers","s":"ventureburn / mybroadband","c":"sourced","from":[18.4241,-33.9249],"to":[103.8198,1.3521]},{"a":"NG","b":"EXT-DUBAI","y":2022,"t":"relocation","l":"Нигерийские основатели переоформляют компании в Дубай после бана CBN 2021","s":"отраслевые обзоры","c":"reported","from":[3.3792,6.5244],"to":[55.2708,25.2048]},{"a":"EXT-ZURICH","b":"ZA","y":2025,"t":"funding","l":"CV VC + Absa: главный отчёт о блокчейн-Африке — швейцарский VC производит знание о континенте","s":"CV VC / Absa Africa Blockchain Report","c":"sourced","from":[8.5417,47.3769],"to":[18.4241,-33.9249]},{"a":"EXT-DUBAI","b":"NG","y":2025,"t":"funding","l":"Нигерия — 33% сделок в блокчейн-сфере Африки, при этом внешний капитал идёт через Залив","s":"techeconomy.ng / CV VC","c":"reported","from":[55.2708,25.2048],"to":[3.3792,6.5244]},{"a":"SC","b":"GLOBAL","y":2014,"t":"registration","l":"BitMEX регистрируется на Сейшелах, операции — глобальные; Сейшелы не получают операционного следа","s":"Wikipedia / cryptoeconomics","c":"sourced","from":[55.4518,-4.6191],"to":[-30,8]},{"a":"MU","b":"AFRICA","y":2018,"t":"registration","l":"Маврикий продаёт RSL-лицензии африканским и глобальным стартапам как шлюз на континент","s":"afrivest.org / FSC Mauritius","c":"sourced","from":[57.5012,-20.1654],"to":[22,2]},{"a":"CN","b":"ET","y":2025,"t":"mining","l":"Китайские операторы получают майнинг-мощности в Эфиопии (при запрете криптоплатежей)","s":"отраслевые обзоры","c":"reported","from":[116.4,39.9],"to":[38.7469,9.025]}],"years":[2013,2026]};
+const COL = ['#7d1a10','#c25e00','#b89500','#5f8a00','#1f9a4d','#12a39a'];
+const RNAME = ['запрет','ограничение','разработка','песочница','лицензирование','открытый'];
+const Y0 = 2013, Y1 = 2026;
+let year = Y1, playing = false, timer = null;
+
+function stateOf(code, y){
+  const tl = DATA.countries[code].tl;
+  let best = null;
+  for (let k = y; k >= Y0; k--){ if (tl[k]) { best = tl[k]; break; } }
+  return best;
+}
+
+// ---------- globe ----------
+const el = document.getElementById('globe');
+const globe = Globe()(el)
+  .backgroundColor('rgba(0,0,0,0)')
+  .showAtmosphere(true)
+  .atmosphereColor('#1d5b66')
+  .atmosphereAltitude(0.16)
+  .arcStartLat(d => d.from[1]).arcStartLng(d => d.from[0])
+  .arcEndLat(d => d.to[1]).arcEndLng(d => d.to[0])
+  .arcDashLength(0.28).arcDashGap(0.18).arcDashAnimateTime(2400)
+  .arcStroke(0.75).arcAltitudeAutoScale(0.42)
+  .arcColor(d => ['rgba(255,96,48,1)', 'rgba(255,236,214,1)'])
+  .arcLabel(d => '<div style="font-family:ui-monospace,monospace;font-size:11px;max-width:250px;line-height:1.4">'
+                 + d.y + ' · ' + d.t + '<br>' + d.l + '</div>')
+  .pointRadius('r').pointAltitude('a').pointColor('col')
+  .pointLabel('l');
+
+const mat = globe.globeMaterial();
+mat.color.set('#0d1315'); mat.emissive = mat.emissive || new THREE.Color();
+mat.emissive.set('#04080a'); mat.emissiveIntensity = 0.7;
+globe.pointOfView({lat: 12, lng: 34, altitude: 2.7}, 0);
+
+// hub markers
+const HUBDOTS = Object.entries(DATA.hubs).map(([k, v]) => ({
+  lat: v.c[1], lng: v.c[0], r: 0.22, a: 0.004, col: 'rgba(255,255,255,.85)',
+  l: v.name.split(' — ')[0] + (v.opened ? ' · ' + v.opened : ''), name: v.name.split(' — ')[0]
+}));
+
+// HTML labels so text is crisp and never disappears
+const labelBox = document.createElement('div');
+labelBox.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:4';
+document.body.appendChild(labelBox);
+const labelEls = {};
+HUBDOTS.forEach(h => {
+  const d = document.createElement('div');
+  d.textContent = h.name;
+  d.style.cssText = 'position:absolute;transform:translate(13px,-50%);font-family:ui-monospace,monospace;'
+    + 'font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.92);'
+    + 'white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,1),0 0 10px rgba(0,0,0,.9);transition:opacity .3s';
+  d.innerHTML = '<span style="display:inline-block;width:5px;height:5px;border:1px solid rgba(255,255,255,.8);'
+    + 'border-radius:50%;margin-right:7px;vertical-align:middle"></span>' + h.name;
+  labelBox.appendChild(d);
+  labelEls[h.name] = d;
+});
+
+function syncLabels(){
+  const pov = globe.pointOfView();
+  const rad = Math.PI / 180;
+  HUBDOTS.forEach(h => {
+    const p = globe.getScreenCoords(h.lat, h.lng, 0.02);
+    const cosD = Math.sin(pov.lat * rad) * Math.sin(h.lat * rad)
+               + Math.cos(pov.lat * rad) * Math.cos(h.lat * rad) * Math.cos((h.lng - pov.lng) * rad);
+    const vis = cosD > 0.12 && p && p.x > -50 && p.x < innerWidth + 50;
+    const e = labelEls[h.name];
+    e.style.opacity = vis ? '1' : '0';
+    if (vis){ e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; }
+  });
+}
+
+let FEATURES = [];
+const altOf = d => {
+  if (!d.properties.code) return 0.004;
+  const s = stateOf(d.properties.code, year);
+  return s ? 0.006 + Math.max(s.s, 0.35) * 0.036 : 0.008;
+};
+const capOf = d => {
+  if (!d.properties.code) return 'rgba(120,140,145,.07)';
+  const s = stateOf(d.properties.code, year);
+  return s ? COL[s.s] + 'e8' : 'rgba(120,140,145,.12)';
+};
+const sideOf = d => {
+  if (!d.properties.code) return 'rgba(120,140,145,.04)';
+  const s = stateOf(d.properties.code, year);
+  return s ? COL[s.s] + '7a' : 'rgba(120,140,145,.07)';
+};
+
+let openCardCode = null;
+
+function render(){
+  document.getElementById('year').textContent = year;
+  document.getElementById('slider').value = year;
+  if (FEATURES.length){
+    globe.polygonAltitude(altOf).polygonCapColor(capOf).polygonSideColor(sideOf);
+  }
+  const active = DATA.edges.filter(e => e.y <= year);
+  globe.arcsData(active);
+
+  // islands + hubs as points
+  const isl = [
+    {lat:-20.16, lng:57.5, code:'MU'},
+    {lat:-4.62, lng:55.45, code:'SC'}
+  ].map(d => ({...d, r:0.3, a: 0.006 + (stateOf(d.code, year)?.s ?? 0) * 0.036,
+               col: COL[stateOf(d.code, year)?.s ?? 2], l: DATA.countries[d.code].ru}));
+  globe.pointsData(isl.concat(HUBDOTS));
+
+  let draft = 0, open = 0, seen = 0;
+  Object.keys(DATA.countries).forEach(code => {
+    const s = stateOf(code, year); if (!s) return; seen++;
+    if (s.s === 2) draft++;
+    if (s.s >= 4) open++;
+  });
+  document.getElementById('cDraft').textContent = draft;
+  document.getElementById('cOpen').textContent = open;
+  document.getElementById('cEdges').textContent = active.length;
+  document.getElementById('cDraftBar').style.width = (draft / Math.max(seen, 1) * 100) + '%';
+  document.getElementById('cOpenBar').style.width = (open / Math.max(seen, 1) * 100) + '%';
+  if (openCardCode) openCard(openCardCode, true);
+  syncLabels();
+}
+
+fetch('countries-110m.json').then(r => r.json()).then(topo => {
+  const geo = topojson.feature(topo, topo.objects.countries);
+  const byName = {};
+  Object.entries(DATA.countries).forEach(([code, c]) => { byName[c.name] = code; });
+  FEATURES = geo.features.map(f => ({type:'Feature',
+    properties:{...f.properties, code: byName[f.properties.name] || null}, geometry:f.geometry}));
+  globe.polygonsData(FEATURES)
+    .polygonAltitude(altOf).polygonCapColor(capOf).polygonSideColor(sideOf)
+    .polygonStrokeColor(d => d.properties.code ? 'rgba(255,255,255,.18)' : 'rgba(255,255,255,.045)')
+    .polygonsTransitionDuration(650)
+    .onPolygonClick(d => { if (d.properties.code) openCard(d.properties.code); })
+    .onPolygonHover(d => { document.body.style.cursor = d && d.properties.code ? 'pointer' : 'default'; });
+  render();
+}).catch(e => console.error('geojson', e));
+
+function openCard(code, silent){
+  openCardCode = code;
+  const c = DATA.countries[code];
+  const s = stateOf(code, year) || {s:0, r:'—', n:'', c:''};
+  document.getElementById('cName').textContent = c.ru;
+  document.getElementById('cMeta').textContent = c.city ? c.city : c.name;
+  document.getElementById('cRegime').innerHTML = '<span style="color:' + COL[s.s] + '">■</span> ' + (RNAME[s.s] || '');
+  document.getElementById('cNote').textContent = s.n || 'примечания нет';
+  document.getElementById('cConf').textContent = s.c === 'sourced' ? 'источник: акт/регулятор'
+      : (s.c === 'reported' ? 'источник: медиа' : 'источник не указан');
+  const ys = [], vs = [];
+  for (let y = Y0; y <= Y1; y++){ const st = stateOf(code, y); if (st){ ys.push(y); vs.push(st.s); } }
+  const w = 270, h = 34, pad = 4;
+  const X = i => pad + i * (w - 2*pad) / Math.max(ys.length - 1, 1);
+  const Y = v => h - pad - v * (h - 2*pad) / 5;
+  let d = '', dots = '';
+  vs.forEach((v, i) => { d += (i ? ' L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1);
+    if (ys[i] === year) dots += '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="3" fill="#ff5a36"/>'; });
+  document.getElementById('cSpark').innerHTML =
+    '<svg width="'+w+'" height="'+h+'"><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>'+dots+'</svg>';
+  if (!silent) document.getElementById('card').classList.add('on');
+}
+
+document.getElementById('cardx').onclick = () => { document.getElementById('card').classList.remove('on'); openCardCode = null; };
+
+const slider = document.getElementById('slider');
+slider.addEventListener('input', e => { year = +e.target.value; render(); });
+document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { year = +b.dataset.jump; render(); });
+
+const playBtn = document.getElementById('play');
+function togglePlay(){
+  playing = !playing;
+  playBtn.textContent = playing ? '❚❚' : '▶';
+  if (playing){
+    if (year >= Y1) year = Y0;
+    timer = setInterval(() => {
+      year = year >= Y1 ? Y1 : year + 1;
+      render();
+      if (year >= Y1){ clearInterval(timer); timer = null; playing = false; playBtn.textContent = '▶'; }
+    }, 1100);
+  } else if (timer){ clearInterval(timer); timer = null; }
+}
+playBtn.onclick = togglePlay;
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight'){ year = Math.min(Y1, year+1); render(); }
+  if (e.key === 'ArrowLeft'){ year = Math.max(Y0, year-1); render(); }
+  if (e.code === 'Space'){ e.preventDefault(); togglePlay(); }
+});
+window.addEventListener('resize', () => { globe.width(innerWidth).height(innerHeight); });
+globe.width(innerWidth).height(innerHeight);
+
+if (globe.controls()){
+  globe.controls().autoRotate = false;
+  globe.controls().autoRotateSpeed = 0.35;
+  globe.controls().enableDamping = true;
+  globe.controls().minDistance = 190;
+  globe.controls().maxDistance = 620;
+}
+(function loop(){ syncLabels(); requestAnimationFrame(loop); })();
+
+const q = new URLSearchParams(location.search);
+if (q.get('y')) { year = Math.max(Y0, Math.min(Y1, +q.get('y'))); }
+if (q.get('spin')) globe.controls().autoRotate = true;
+render();
+if (q.get('play')) setTimeout(togglePlay, 1200);
+
+// film mode: clean frame, start at 2013, step one year per tick, slow orbit
+if (q.get('film')){
+  document.querySelector('.hint').style.display = 'none';
+  document.getElementById('play').style.display = 'none';
+  globe.controls().autoRotate = true;
+  globe.controls().autoRotateSpeed = 0.22;
+  year = Y0; render();
+  let k = 0;
+  const step = setInterval(() => {
+    k++;
+    if (Y0 + k > Y1){ clearInterval(step); return; }
+    year = Y0 + k; render();
+  }, 1250);
+}
+// auto-rotate slowly for video capture
+setTimeout(() => { try { document.querySelector('#globe canvas') } catch(e){} }, 500);
+</script>
+</body>
+</html>
