@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1A0434" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="icon" type="image/svg+xml" href="/Favicon-bg.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Content-Security-Policy. Locks the page down so it only loads
+         from itself and explicitly-listed external services.
+         Currently allowed third parties:
+         - Google Fonts (CSS + woff2) for typography
+         - Vercel functions on kredete-website.vercel.app for /api/*
+         - Cloudflare Turnstile on /business (anti-spam widget): needs
+           script-src for the api.js, frame-src for the challenge
+           iframe, and connect-src for verification callbacks
+         - Cloudflare Stream on /50-faces: needs connect-src for upload
+           and customer subdomain, media-src for the customer subdomain
+           and blob: (used for client-side duration probe of the picked
+           file before upload starts)
+         - Sanity CDN and Unsplash for img-src
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com data:;
+        img-src 'self' data: blob: https://images.unsplash.com https://cdn.sanity.io;
+        media-src 'self' blob: https://customer-95w7r799bal3uzuj.cloudflarestream.com;
+        connect-src 'self' https://kredete-website.vercel.app https://upload.cloudflarestream.com https://customer-95w7r799bal3uzuj.cloudflarestream.com https://challenges.cloudflare.com;
+        frame-src 'self' https://challenges.cloudflare.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+        manifest-src 'self';
+        worker-src 'self' blob:;
+        upgrade-insecure-requests
+      "
+    />
+    <!-- X-Content-Type-Options is best set at the Vercel edge,
+         but a meta-equiv covers static-host fallbacks too. -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Kredete",
+        "url": "https://kredete.io",
+        "logo": "https://kredete.io/favicon.svg",
+        "description": "Autonomous global finance platform."
+      }
+    </script>
+
+    <style>
+      html, body { margin: 0; padding: 0; background: #0E0720; }
+      #splash {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        background: #0E0720; z-index: 9999;
+        transition: opacity 420ms ease, visibility 420ms ease;
+      }
+      #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+
+      /* Stage carries the entrance pop and the lift-away exit. */
+      .splash-stage {
+        position: relative;
+        width: min(112px, 28vw);
+        aspect-ratio: 1 / 1;
+        display: grid; place-items: center;
+        animation: splashIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+      }
+      #splash.hide .splash-stage { transform: translateY(-8px) scale(1.08); opacity: 0; }
+
+      /* Soft gold halo breathing behind the mark for depth. */
+      .splash-ring {
+        position: absolute; inset: -26%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(253,181,11,0.22) 0%, rgba(253,181,11,0) 62%);
+        animation: splashRing 2600ms ease-in-out infinite;
+      }
+
+      /* Static full Kredete wordmark. Paints instantly as the splash base and
+         stays put as the fallback for reduced-motion users and any case where
+         the Lottie does not load. The animated logo (below) fades in over it.
+         Sized to the same width as the Lottie so the two line up. */
+      .splash-mark {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(248px, 62vw); height: auto;
+      }
+
+      /* Official animated logo. Mounted by main.jsx into #splash-lottie when it
+         loads; fades in over the monogram, which then fades out. The logo is a
+         16:9 wordmark, so this layer is wider than the square stage and centered
+         on it. If the Lottie never loads, the monogram stays and breathes. */
+      .splash-lottie {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(248px, 62vw); aspect-ratio: 16 / 9;
+        opacity: 0; transition: opacity 480ms ease;
+        pointer-events: none;
+      }
+      .splash-lottie:not(:empty) { opacity: 1; }
+      .splash-lottie svg { width: 100%; height: 100%; display: block; }
+      .splash-lottie:not(:empty) ~ .splash-mark { opacity: 0; animation: none; }
+
+      @keyframes splashIn {
+        0% { opacity: 0; transform: scale(0.82); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes splashRing {
+        0%, 100% { opacity: 0.45; transform: scale(0.9); }
+        50% { opacity: 1; transform: scale(1.05); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash { transition: none; }
+        .splash-stage, .splash-mark, .splash-ring { animation: none; }
+        #splash.hide .splash-stage { transform: none; }
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BO1Z1Wry.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CtBZiqSB.css">
+  
+    <link rel="preload" href="/assets/BricolageGrotesque-VariableFont-DcWnIxAz.ttf" as="font" type="font/ttf" crossorigin />
+    <title>Kredete closes $2.25M seed round for African diaspora | Kredete Blog</title>
+    <meta name="description" content="Kredete closes a $2.25M seed led by Blockchain Founders Fund, with Techstars and Tezos backing. Expanding across Africa with new products for the diaspora." />
+    <meta name="keywords" content="Company Updates, Funding" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://kredete.io/blog/announcing-kredetes-225m-raise/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Kredete" />
+    <meta property="og:title" content="Kredete closes $2.25M seed round for African diaspora | Kredete Blog" />
+    <meta property="og:description" content="Kredete closes a $2.25M seed led by Blockchain Founders Fund, with Techstars and Tezos backing. Expanding across Africa with new products for the diaspora." />
+    <meta property="og:url" content="https://kredete.io/blog/announcing-kredetes-225m-raise/" />
+    <meta property="og:image" content="https://kredete.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kredete closes $2.25M seed round for African diaspora | Kredete Blog" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@kredete" />
+    <meta name="twitter:title" content="Kredete closes $2.25M seed round for African diaspora | Kredete Blog" />
+    <meta name="twitter:description" content="Kredete closes a $2.25M seed led by Blockchain Founders Fund, with Techstars and Tezos backing. Expanding across Africa with new products for the diaspora." />
+    <meta name="twitter:image" content="https://kredete.io/og-image.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kredete closes $2.25M seed round for African diaspora","description":"Kredete closes a $2.25M seed led by Blockchain Founders Fund, with Techstars and Tezos backing. Expanding across Africa with new products for the diaspora.","image":"https://cdn.sanity.io/images/3c1poyrk/production/25002402e66461a46d65978497345ad11ab75463-1240x428.jpg","datePublished":"2024-10-27T20:44:00.000Z","dateModified":"2026-05-13T20:48:07Z","author":{"@type":"Person","name":"Salimon Toheeb","url":"https://www.linkedin.com/in/salimontoheeb/"},"publisher":{"@id":"https://kredete.io/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://kredete.io/blog/announcing-kredetes-225m-raise/"},"inLanguage":"en-US"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kredete.io/"},{"@type":"ListItem","position":2,"name":"Announcing Kredete’s $2.25M raise","item":"https://kredete.io/blog/announcing-kredetes-225m-raise/"}]}</script>
+  </head>
+  <body>
+    <a href="#main" class="kr-skip">Skip to content</a>
+    <noscript>
+      <header id="noscript-header">
+        <a href="/" rel="home">Kredete</a>
+      </header>
+      <main id="noscript-main">
+        <h1>Announcing Kredete’s $2.25M raise</h1>
+        <p>Kredete closes a $2.25M seed round led by Blockchain Founders Fund. Fresh capital fuels expansion across Africa and a new generation of financial products for the diaspora.</p>
+      </main>
+      <nav aria-label="Site">
+      <section>
+        <h2>Personal</h2>
+        <ul>
+        <li><a href="/agentic-finance/">Money on autopilot</a></li>
+        <li><a href="/send/">Send money</a></li>
+        <li><a href="/cards/">Cards</a></li>
+        <li><a href="/accounts/">Accounts</a></li>
+        <li><a href="/credit/">Build credit</a></li>
+        <li><a href="/savings/">Savings</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Business</h2>
+        <ul>
+        <li><a href="https://hinstantt.com/" rel="noopener noreferrer">Kredete for Business</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Company</h2>
+        <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/careers/">Careers</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Resources</h2>
+        <ul>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/events/">Events</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/referrals/">Referrals</a></li>
+        <li><a href="/creators/">Creators</a></li>
+        <li><a href="/kredete-plus/">Kredete+</a></li>
+        <li><a href="/terms-and-policies/">Terms and Policies</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Regions</h2>
+        <ul>
+        <li><a href="/ca/">Kredete Canada</a></li>
+        <li><a href="/eu/">Kredete Europe</a></li>
+        </ul>
+      </section>
+      </nav>
+      <footer>
+        <p>Kredete is a financial technology company, not a bank. Money remittance and banking services are provided by our partner US licensed financial institution.</p>
+        <p>&copy; 2026 Kredete, Inc.</p>
+      </footer>
+    </noscript>
+    <div id="splash" aria-hidden="true">
+      <div class="splash-stage">
+        <span class="splash-ring"></span>
+        <div id="splash-lottie" class="splash-lottie"></div>
+        <svg class="splash-mark" viewBox="0 0 160 37" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kredete" style="color: #F6F1E6">
+          <g clip-path="url(#kr_splash_clip)">
+            <path d="M6.31579 20.6653L16.3175 9.6255H23.5144L12.8872 21.0139L23.965 36.1022H16.7479L8.34706 24.7876L6.2418 26.9125V36.1022H0V0.0536499H6.2418V20.6653H6.31579Z" fill="currentColor" />
+            <path d="M56.0685 28.1324H61.9068C61.5032 30.646 60.2252 32.6837 58.0729 34.2388C55.9138 35.7939 53.2772 36.5714 50.1496 36.5714C46.1744 36.5714 43.0468 35.3515 40.7734 32.9116C38.5 30.4717 37.3633 27.1403 37.3633 22.9041C37.3633 18.708 38.4933 15.3431 40.76 12.8094C43.0266 10.2757 46.0668 9.0155 49.894 9.0155C53.6539 9.0155 56.6402 10.222 58.8397 12.6284C61.0458 15.0348 62.1489 18.2522 62.1489 22.2807V24.305H43.5715V24.6804C43.5715 26.8119 44.1768 28.5279 45.3875 29.8282C46.5982 31.1286 48.2259 31.7788 50.2639 31.7788C51.7033 31.7788 52.9409 31.4504 53.9834 30.7935C55.0462 30.1366 55.7389 29.2451 56.0685 28.1324ZM49.9276 13.8416C48.1923 13.8416 46.7394 14.4382 45.5758 15.6313C44.4122 16.8245 43.7665 18.3528 43.632 20.2162H56.0416C55.9743 18.3326 55.3824 16.8044 54.2592 15.6179C53.1427 14.4315 51.6966 13.8416 49.9276 13.8416Z" fill="currentColor" />
+            <path d="M75.6483 36.4776C72.292 36.4776 69.6083 35.2442 67.6174 32.7775C65.6197 30.3108 64.6243 26.9795 64.6243 22.7834C64.6243 18.6008 65.6197 15.2828 67.6174 12.8161C69.615 10.3494 72.292 9.11605 75.6483 9.11605C77.5182 9.11605 79.1795 9.55844 80.6256 10.4432C82.0717 11.328 83.1546 12.5145 83.8743 14.0159H84.0223V0H90.2641V36.0486H84.1501V31.5241H84.0492C83.3161 33.039 82.2062 34.2455 80.7265 35.137C79.2468 36.0285 77.5518 36.4776 75.6483 36.4776ZM77.5316 14.2438C75.5272 14.2438 73.9399 15.0147 72.7696 16.5563C71.5992 18.098 71.014 20.1827 71.014 22.8169C71.014 25.4646 71.5925 27.5559 72.7561 29.0842C73.9197 30.6192 75.5071 31.3833 77.5316 31.3833C79.5024 31.3833 81.083 30.6058 82.2668 29.0574C83.4506 27.509 84.0492 25.4244 84.0492 22.8102C84.0492 20.2095 83.4573 18.1315 82.2668 16.5765C81.083 15.0214 79.5024 14.2438 77.5316 14.2438Z" fill="currentColor" />
+            <path d="M111.747 28.1324H117.585C117.182 30.646 115.904 32.6837 113.752 34.2388C111.593 35.7939 108.956 36.5714 105.828 36.5714C101.853 36.5714 98.7255 35.3515 96.4521 32.9116C94.1787 30.4717 93.042 27.1403 93.042 22.9041C93.042 18.708 94.172 15.3431 96.4387 12.8094C98.7054 10.2757 101.746 9.0155 105.573 9.0155C109.333 9.0155 112.319 10.222 114.518 12.6284C116.725 15.0348 117.828 18.2522 117.828 22.2807V24.305H99.2502V24.6804C99.2502 26.8119 99.8555 28.5279 101.066 29.8282C102.277 31.1286 103.905 31.7788 105.943 31.7788C107.382 31.7788 108.62 31.4504 109.662 30.7935C110.725 30.1366 111.418 29.2451 111.747 28.1324ZM105.606 13.8416C103.871 13.8416 102.418 14.4382 101.255 15.6313C100.091 16.8245 99.4452 18.3528 99.3107 20.2162H111.72C111.653 18.3326 111.061 16.8044 109.938 15.6179C108.821 14.4315 107.382 13.8416 105.606 13.8416Z" fill="currentColor" />
+            <path d="M122.684 3.3783H128.926V9.57185H133.936V14.3712H128.926V28.1391C128.926 29.2183 129.181 30.0226 129.706 30.5388C130.224 31.0549 131.031 31.3163 132.141 31.3163C132.874 31.3163 133.466 31.2761 133.923 31.1889V35.9347C133.17 36.1022 132.094 36.1827 130.688 36.1827C127.816 36.1827 125.764 35.633 124.533 34.5337C123.303 33.4344 122.691 31.5978 122.691 29.0105V14.3712H118.884V9.57185H122.691V3.3783H122.684Z" fill="currentColor" />
+            <path d="M153.92 28.1324H159.758C159.354 30.646 158.076 32.6837 155.924 34.2388C153.765 35.7939 151.128 36.5714 148.001 36.5714C144.026 36.5714 140.898 35.3515 138.624 32.9116C136.351 30.4717 135.214 27.1403 135.214 22.9041C135.214 18.708 136.344 15.3431 138.611 12.8094C140.878 10.2757 143.918 9.0155 147.745 9.0155C151.505 9.0155 154.491 10.222 156.691 12.6284C158.897 15.0348 160 18.2522 160 22.2807V24.305H141.423V24.6804C141.423 26.8119 142.028 28.5279 143.239 29.8282C144.449 31.1286 146.077 31.7788 148.115 31.7788C149.554 31.7788 150.792 31.4504 151.834 30.7935C152.89 30.1366 153.583 29.2451 153.92 28.1324ZM147.779 13.8416C146.043 13.8416 144.591 14.4382 143.427 15.6313C142.263 16.8245 141.618 18.3528 141.483 20.2162H153.893C153.825 18.3326 153.234 16.8044 152.11 15.6179C150.994 14.4315 149.548 13.8416 147.779 13.8416Z" fill="currentColor" />
+            <path d="M37.1683 9.37076V14.9946C36.5495 14.7599 35.7087 14.646 34.6326 14.646C32.8636 14.646 31.478 15.1755 30.4758 16.2413C29.4737 17.3071 28.9692 18.7683 28.9692 20.6385V36.0486H28.8885L22.7274 27.4621L18.0999 21.0138L22.7274 16.0737L28.7203 9.6724V14.1969H28.8481C29.2988 12.5815 30.079 11.3347 31.1955 10.4499C32.3053 9.56514 33.6438 9.12945 35.2177 9.12945C35.7625 9.12275 36.415 9.20989 37.1683 9.37076Z" fill="#FDB50B" />
+          </g>
+          <defs>
+            <clipPath id="kr_splash_clip"><rect width="160" height="36.5714" fill="white" /></clipPath>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <div id="root"></div>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"65d28d9eb04547e3bad54714ea8c9ae1","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

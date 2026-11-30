@@ -1,0 +1,150 @@
+- 2026-11-30 05:12:16Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:12:20Z OK   2021 Busha                  $ 4,200,000 name=True amt=4.2 million 200
+- 2026-11-30 05:12:24Z OK   2021 Bitmama                $   350,000 name=True amt=350,000 200
+- 2026-11-30 05:12:26Z HTTP 429 https://www.coindesk.com/business/2021/09/27/african-crypto-exchange-yellow-card-completes-15m-funding-round
+- 2026-11-30 05:12:26Z CHK  2021 Yellow Card            $15,000,000 name=False amt=None 429
+- 2026-11-30 05:12:29Z OK   2023 Kotani Pay             $ 2,000,000 name=True amt=$2 million 200
+- 2026-11-30 05:12:32Z OK   2023 Nestcoin               $ 1,900,000 name=True amt=$1.9M 200
+- 2026-11-30 05:12:33Z OK   2024 Zone                   $ 8,500,000 name=True amt=8.5 million 200
+- 2026-11-30 05:12:41Z OK   2024 Canza Finance          $ 2,300,000 name=True amt=$2.3 Million 200
+- 2026-11-30 05:12:47Z CHK  2024 Juicyway               $ 3,000,000 name=False amt=None 200
+- 2026-11-30 05:12:49Z OK   2024 Zap Africa             $   300,000 name=True amt=$300,000 200
+- 2026-11-30 05:12:52Z OK   2024 Yellow Card            $33,000,000 name=True amt=33 million 200
+- 2026-11-30 05:13:03Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:13:05Z OK   2021 Busha                  $ 4,200,000 name=True amt=$4.2 million 200
+- 2026-11-30 05:13:10Z OK   2021 Bitmama                $   350,000 name=True amt=350,000 200
+- 2026-11-30 05:13:13Z HTTP 403 https://www.forbes.com/sites/oluwaseunadeyanju/2021/09/27/bitcoin-in-africa-yellow-card-raises-the-continents-largest-venture-capital-round
+- 2026-11-30 05:13:13Z CHK  2021 Yellow Card            $15,000,000 name=False amt=None 403
+- 2026-11-30 05:13:15Z OK   2023 Kotani Pay             $ 2,000,000 name=True amt=$2M 200
+- 2026-11-30 05:13:17Z OK   2023 Nestcoin               $ 1,900,000 name=True amt=$1.9 Million 200
+- 2026-11-30 05:13:18Z OK   2024 Zone                   $ 8,500,000 name=True amt=8.5 million 200
+- 2026-11-30 05:13:25Z OK   2024 Canza Finance          $ 2,300,000 name=True amt=$2.3 Million 200
+- 2026-11-30 05:13:27Z OK   2024 Juicyway               $ 3,000,000 name=True amt=3 million 200
+- 2026-11-30 05:13:28Z OK   2024 Zap Africa             $   300,000 name=True amt=300,000 200
+- 2026-11-30 05:13:30Z OK   2024 Yellow Card            $33,000,000 name=True amt=33 million 200
+- 2026-11-30 05:13:33Z OK   2022 Mara                   $23,000,000 name=True amt=$23m 200
+- 2026-11-30 05:13:34Z OK   2022 Nestcoin               $ 6,450,000 name=True amt=$6.45M 200
+- 2026-11-30 05:13:38Z OK   2022 Bitmama                $ 2,000,000 name=True amt=$2M 200
+- 2026-11-30 05:13:39Z HTTP 403 https://www.forbes.com/sites/oluwaseunadeyanju/2022/03/23/nigerian-crypto-startup-canza-raises-327-million-for-its-international-payment-service
+- 2026-11-30 05:13:39Z CHK  2022 Canza Finance          $ 3,270,000 name=False amt=None 403
+- 2026-11-30 05:13:41Z HTTP 403 https://www.forbes.com/sites/rebeccaszkutak/2022/04/25/nigerian-fintech-startup-afriex-raises-10-million-for-its-blockchain-money-transfer-platform
+- 2026-11-30 05:13:41Z CHK  2022 Afriex                 $10,000,000 name=False amt=None 403
+- 2026-11-30 05:13:43Z OK   2022 Ejara                  $ 8,000,000 name=True amt=$8 million 200
+- 2026-11-30 05:13:53Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15m 200
+- 2026-11-30 05:13:56Z OK   2021 Busha                  $ 4,200,000 name=True amt=$4.2m 200
+- 2026-11-30 05:14:00Z OK   2021 Bitmama                $   350,000 name=True amt=$350,000 200
+- 2026-11-30 05:14:02Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15m 200
+- 2026-11-30 05:14:04Z OK   2023 Kotani Pay             $ 2,000,000 name=True amt=$2M 200
+- 2026-11-30 05:14:07Z OK   2023 Nestcoin               $ 1,900,000 name=True amt=$1.9M 200
+- 2026-11-30 05:14:08Z OK   2024 Zone                   $ 8,500,000 name=True amt=$8.5m 200
+- 2026-11-30 05:14:18Z OK   2024 Canza Finance          $ 2,300,000 name=True amt=2.3 million 200
+- 2026-11-30 05:14:19Z OK   2024 Juicyway               $ 3,000,000 name=True amt=$3 Million 200
+- 2026-11-30 05:14:21Z OK   2024 Zap Africa             $   300,000 name=True amt=$300,000 200
+- 2026-11-30 05:14:22Z OK   2024 Yellow Card            $33,000,000 name=True amt=$33 Million 200
+- 2026-11-30 05:14:23Z OK   2022 Mara                   $23,000,000 name=True amt=$23m 200
+- 2026-11-30 05:14:25Z OK   2022 Nestcoin               $ 6,450,000 name=True amt=$6.45M 200
+- 2026-11-30 05:14:28Z OK   2022 Bitmama                $ 2,000,000 name=True amt=$2M 200
+- 2026-11-30 05:14:30Z OK   2022 Canza Finance          $ 3,270,000 name=True amt=$3.27m 200
+- 2026-11-30 05:14:34Z OK   2022 Afriex                 $10,000,000 name=True amt=10 million 200
+- 2026-11-30 05:14:36Z OK   2022 Ejara                  $ 8,000,000 name=True amt=$8m 200
+- 2026-11-30 05:14:47Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:14:49Z OK   2021 Busha                  $ 4,200,000 name=True amt=4.2 million 200
+- 2026-11-30 05:14:53Z OK   2021 Bitmama                $   350,000 name=True amt=350,000 200
+- 2026-11-30 05:14:56Z OK   2021 Yellow Card            $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:14:58Z OK   2023 Kotani Pay             $ 2,000,000 name=True amt=2 million 200
+- 2026-11-30 05:15:00Z OK   2023 Nestcoin               $ 1,900,000 name=True amt=$1.9M 200
+- 2026-11-30 05:15:02Z OK   2024 Zone                   $ 8,500,000 name=True amt=8.5 million 200
+- 2026-11-30 05:15:15Z OK   2024 Canza Finance          $ 2,300,000 name=True amt=$2.3 million 200
+- 2026-11-30 05:15:16Z OK   2024 Juicyway               $ 3,000,000 name=True amt=$3 million 200
+- 2026-11-30 05:15:17Z OK   2024 Zap Africa             $   300,000 name=True amt=300,000 200
+- 2026-11-30 05:15:18Z OK   2024 Yellow Card            $33,000,000 name=True amt=$33 million 200
+- 2026-11-30 05:15:20Z OK   2022 Mara                   $23,000,000 name=True amt=$23 million 200
+- 2026-11-30 05:15:21Z OK   2022 Nestcoin               $ 6,450,000 name=True amt=$6.45 million 200
+- 2026-11-30 05:15:23Z OK   2022 Bitmama                $ 2,000,000 name=True amt=2 million 200
+- 2026-11-30 05:15:25Z OK   2022 Canza Finance          $ 3,270,000 name=True amt=$3.27M 200
+- 2026-11-30 05:15:28Z OK   2022 Afriex                 $10,000,000 name=True amt=$10 million 200
+- 2026-11-30 05:15:32Z OK   2022 Ejara                  $ 8,000,000 name=True amt=$8M 200
+- 2026-11-30 05:15:35Z OK   2023 Carry1st               $27,000,000 name=True amt=$27m 200
+- 2026-11-30 05:15:46Z OK   2021 Yellow Card               $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:15:50Z OK   2021 Busha                      $4,200,000 name=True amt=$4.2m 200
+- 2026-11-30 05:15:54Z OK   2021 Bitmama                      $350,000 name=True amt=350,000 200
+- 2026-11-30 05:15:57Z OK   2021 Yellow Card               $15,000,000 name=True amt=$15M 200
+- 2026-11-30 05:15:58Z OK   2023 Kotani Pay                 $2,000,000 name=True amt=$2m 200
+- 2026-11-30 05:16:01Z OK   2023 Nestcoin                   $1,900,000 name=True amt=$1.9 Million 200
+- 2026-11-30 05:16:02Z OK   2024 Zone                       $8,500,000 name=True amt=$8.5M 200
+- 2026-11-30 05:16:14Z OK   2024 Canza Finance              $2,300,000 name=True amt=2.3 million 200
+- 2026-11-30 05:16:15Z OK   2024 Juicyway                   $3,000,000 name=True amt=$3 Million 200
+- 2026-11-30 05:16:16Z OK   2024 Zap Africa                   $300,000 name=True amt=300,000 200
+- 2026-11-30 05:16:18Z OK   2024 Yellow Card               $33,000,000 name=True amt=33 million 200
+- 2026-11-30 05:16:19Z OK   2022 Mara                      $23,000,000 name=True amt=$23 million 200
+- 2026-11-30 05:16:20Z OK   2022 Nestcoin                   $6,450,000 name=True amt=$6.45 Million 200
+- 2026-11-30 05:16:24Z OK   2022 Bitmama                    $2,000,000 name=True amt=$2m 200
+- 2026-11-30 05:16:27Z OK   2022 Canza Finance              $3,270,000 name=True amt=$3.27m 200
+- 2026-11-30 05:16:30Z OK   2022 Afriex                    $10,000,000 name=True amt=10 million 200
+- 2026-11-30 05:16:33Z OK   2022 Ejara                      $8,000,000 name=True amt=8 million 200
+- 2026-11-30 05:16:35Z OK   2023 Carry1st                  $27,000,000 name=True amt=$27 Million 200
+- 2026-11-30 05:16:40Z OK   2023 Mazzuma                   undisclosed name=True amt=undisclosed 200
+- 2026-11-30 05:16:42Z OK   2024 Kredete                    $2,250,000 name=True amt=$2.25M 200
+- 2026-11-30 05:16:46Z OK   2024 Kulipa                     $3,000,000 name=True amt=$3 Million 200
+- 2026-11-30 05:16:49Z OK   2024 Core DAO Africa Innova     $5,000,000 name=True amt=5 million 200
+- 2026-11-30 05:17:23Z HTTP 404 https://www.cma.rw/regulatory-framework/licensing
+- 2026-11-30 05:17:51Z HTTP 404 https://www.cma.or.ke/licensees/
+- 2026-11-30 05:17:55Z HTTP 404 https://www.cma.rw/regulatory-framework/licensees
+- 2026-11-30 05:19:25Z OK   2021 Yellow Card               $15,000,000 name=True amt=$15m 200
+- 2026-11-30 05:19:27Z OK   2021 Busha                      $4,200,000 name=True amt=$4.2 million 200
+- 2026-11-30 05:19:32Z OK   2021 Bitmama                      $350,000 name=True amt=$350,000 200
+- 2026-11-30 05:19:35Z OK   2021 Yellow Card               $15,000,000 name=True amt=$15m 200
+- 2026-11-30 05:19:37Z OK   2023 Kotani Pay                 $2,000,000 name=True amt=$2 million 200
+- 2026-11-30 05:19:40Z OK   2023 Nestcoin                   $1,900,000 name=True amt=$1.9 million 200
+- 2026-11-30 05:19:41Z OK   2024 Zone                       $8,500,000 name=True amt=$8.5 Million 200
+- 2026-11-30 05:19:47Z OK   2024 Canza Finance              $2,300,000 name=True amt=$2.3 Million 200
+- 2026-11-30 05:19:49Z OK   2024 Juicyway                   $3,000,000 name=True amt=$3 Million 200
+- 2026-11-30 05:19:50Z OK   2024 Zap Africa                   $300,000 name=True amt=$300,000 200
+- 2026-11-30 05:19:52Z OK   2024 Yellow Card               $33,000,000 name=True amt=$33 million 200
+- 2026-11-30 05:19:54Z OK   2022 Mara                      $23,000,000 name=True amt=$23m 200
+- 2026-11-30 05:19:55Z OK   2022 Nestcoin                   $6,450,000 name=True amt=$6.45M 200
+- 2026-11-30 05:19:58Z OK   2022 Bitmama                    $2,000,000 name=True amt=$2 million 200
+- 2026-11-30 05:20:01Z OK   2022 Canza Finance              $3,270,000 name=True amt=$3.27M 200
+- 2026-11-30 05:20:05Z OK   2022 Afriex                    $10,000,000 name=True amt=$10m 200
+- 2026-11-30 05:20:08Z OK   2022 Ejara                      $8,000,000 name=True amt=$8 Million 200
+- 2026-11-30 05:20:10Z OK   2023 Carry1st                  $27,000,000 name=True amt=27 million 200
+- 2026-11-30 05:20:16Z OK   2023 Mazzuma                   undisclosed name=True amt=undisclosed 200
+- 2026-11-30 05:20:19Z OK   2024 Kredete                    $2,250,000 name=True amt=$2.25m 200
+- 2026-11-30 05:20:22Z OK   2024 Kulipa                     $3,000,000 name=True amt=$3 Million 200
+- 2026-11-30 05:20:26Z OK   2024 Core DAO Africa Innova     $5,000,000 name=True amt=$5 Million 200
+- 2026-11-30 05:20:31Z OK   2020 Yellow Card                $1,500,000 name=True amt=$1.5 Million 200
+- 2026-11-30 05:20:33Z HTTP 403 https://techpoint.africa/2020/02/10/aella-credit-raises-10m/
+- 2026-11-30 05:20:33Z CHK  2020 Aella Credit              $10,000,000 name=False amt=None 403
+- 2026-11-30 05:20:36Z OK   2020 Xend Finance               $1,500,000 name=True amt=$1.5M 200
+- 2026-11-30 05:20:39Z OK   2021 Afriex                     $1,200,000 name=True amt=$1.2 Million 200
+- 2026-11-30 05:26:14Z HTTP 503 https://www.djiboutiports.com/
+- 2026-11-30 05:26:55Z FAIL https://www.zanzibarinvestment.com/ :: ConnectTimeout: HTTPSConnectionPool(host='www.zanzibarinvestment.com', port=443)
+- 2026-11-30 05:26:59Z HTTP 500 https://www.seychelles.sc/
+- 2026-11-30 05:35:25Z HTTP 202 https://new.kenyalaw.org/akn/ke/act/ln/2026/134/eng@2026-07-22/source.pdf
+- 2026-11-30 05:36:36Z HTTP 403 https://www.bkam.ma/
+
+## Summary 2026-11-30
+
+- URLs opened: 440 (manifest)
+- raw files: 207
+- deals_2020_2024.csv: 44 rows
+- deals_year_totals.csv: 4 rows
+- licences_19.csv: 20 rows
+- lag_law_rules_licence.csv: 13 rows
+- dao_treasuries.csv: 29 rows
+- rhetoric_quotes.csv: 578 rows
+- francophone_lusophone_docs.csv: 9 rows
+- zones_licences.csv: 8 rows
+- enforcement_cases.csv: 8 rows
+- mining_energy.csv: 5 rows
+- covariates_19.csv: 1680 rows
+
+### Blocked / not_found by cause
+- Forbes: HTTP 403 (3 deal pages) — replaced with TechCabal/Nairametrics/Gunderson mirrors
+- TechPoint Africa: HTTP 403 (Aella Credit 2020) — deal dropped rather than kept unverified
+- StartupList Africa: data behind login (aggregate '15 rounds in 2023' readable, names not)
+- new.kenyalaw.org: HTTP 202 to every request (Kenya VASP Regulations 2026 full text)
+- bkam.ma: HTTP 403 (Morocco central bank report; retrieved via Wayback earlier)
+- djiboutiports.com: HTTP 503; zanzibarinvestment.com: connect timeout; bna.ao: 24-char JS shell
+- CV VC 2024/2025 reports: company cards print no money figures (verified by layout inspection)
+- 2026-11-30 05:45:25Z FAIL https://api.worldbank.org/v2/country/CAF/indicator/FP.CPI.TOTL.ZG?format=json&date=2013&per_page=5 :: ReadTimeout: HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed

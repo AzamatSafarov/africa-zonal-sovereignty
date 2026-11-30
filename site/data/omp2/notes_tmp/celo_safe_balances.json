@@ -1,0 +1,20 @@
+[
+ {
+  "symbol": "native",
+  "balance_raw": "0",
+  "balance": 0.0,
+  "addr": null
+ },
+ {
+  "symbol": "USDM",
+  "balance_raw": "57260000000000000000",
+  "balance": 57.26,
+  "addr": "0x765DE816845861e75A25fCA122bb6898B8B1282a"
+ },
+ {
+  "symbol": "# blast2l.com",
+  "balance_raw": "1",
+  "balance": 0.0,
+  "addr": "0xB77fE885B0fE3B951C9BF54BBFEa4C266a6F9045"
+ }
+]

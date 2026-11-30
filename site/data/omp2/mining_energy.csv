@@ -1,0 +1,6 @@
+iso,year,hashrate_share,mining_licences,energy_source,notable_operators,url,note
+ET,2025,7-10% (industry estimate),not_found,"hydro (GERD, surplus capacity)",not_found,https://capitalethiopia.com/2025/11/02/eep-ends-low-cost-tariff-for-cryptocurrency-miners-2,Capital Ethiopia: EEP прекратил плоский тариф для майнеров; оценка доли хешрейта 7-10% — из статьи.
+ET,2025,not_found,not_found,hydro,not_found,https://mowe.gov.et/sites/default/files/resource/Ethiopian%20Energy%20Outlook%202025.pdf,"Минэнерго: спрос дата-центров от криптомайнинга >8 ТВт·ч в 2025, ~30% общего спроса; рост тарифов снизит стимул."
+KE,2026,not_found,not_found,geothermal (per US ITA country guide),not_found,https://www.trade.gov/country-commercial-guides/kenya-digital-economy,Кенийский профиль у US ITA упоминает избыток зелёной энергии как аргумент для дата-центров; отдельной статистики майнинга нет.
+ZA,2026,not_found,not_found,coal-heavy grid,not_found,https://www.esaamlg.org/reports/FINTECH_FIRST_FUR-September%202025.pdf,"Прямых данных по майнингу не найдено; строка фиксирует пробел, а не нулевое значение."
+NG,2026,not_found,not_found,grid + captive generation,not_found,https://www.esaamlg.org/reports/FINTECH_FIRST_FUR-September%202025.pdf,Данных по хешрейту и лицензиям майнеров не найдено ни в одном официальном источнике корпуса.

@@ -128,3 +128,13 @@
 ## 17. События хронологии `timeline_events.csv`
 
 10 строк: `year`, `name_ru`, `name_en`, `type` (`market`, `regulation`, `policy`, `ban`), `place`, `description_ru`, `source`, `source_url`. Это датированные события, а не панель. Где публичного URL нет, `source_url` пуст и указан только источник; пустое поле не означает отсутствие события.
+
+## 18. Второй слой `omp2/`
+
+- `licences_19.csv`: `iso`, `country`, `regulator`, `legal_basis`, `law_date`, `commencement_date`, `register_public` (`yes`/`partial`/`no`/`not_found`), `licences_issued`, `licences_pending`, `first_licence_date`, `register_url`, `last_checked`, `note`. `not_found` в числовых полях значит, что число не опубликовано, а не ноль. Assessment на Сейшелах - заявка, не лицензия.
+- `deals_2020_2024.csv`: `year`, `company`, `country_iso`, `scope`, `round`, `amount_usd`, `investors`, `source_url`, `source_type`, `note`. Суммы как опубликованы, без пересчёта.
+- `deals_year_totals.csv`: годовые итоги CV VC. 2020 года нет: отчёт не даёт итог, есть только две сделки на $3 млн в `deals_2020_2024.csv`.
+- `rhetoric_quotes.csv`: `doc_id`, `iso`, `year`, `doc_type`, `quote_original`, `claim_type` (`hub`, `licence`, `sovereignty`, `ban`, `zone`, `not_found`), `page_or_section`, `url`, `status`. Число цитат зависит от числа документов по стране.
+- `lag_law_rules_licence.csv`: даты и лаг в днях. Отрицательный лаг значит, что лицензирование началось раньше акта (Нигерия, инкубация SEC).
+- `covariates_19.csv`: `iso`, `iso3`, `year`, `variable`, `value`, `unit`, `source`, `url`, `status`. Пропуск не равен нулю.
+- `dao_treasuries.csv`: `proposals_count`, `followers`, `unique_voters`, `treasury_address`, `treasury_usd`, `owners`, `threshold`, `nonce`. `unique_voters` Snapshot не отдаёт, поэтому `not_found`. Баланс Celo Africa DAO - стейблкоин USDM, не отмеченный к рынку.
