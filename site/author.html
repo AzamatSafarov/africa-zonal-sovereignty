@@ -53,10 +53,11 @@ h1{font-size:clamp(44px,7vw,88px);line-height:.9;letter-spacing:-.06em;font-weig
 @media(max-width:600px){.masthead{padding:13px 16px 10px}.page{padding:0 15px 50px}.hero{padding:34px 0 22px}.dek{font-size:16px}.facts{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid var(--hair);padding-left:0}.facts div:first-child{border-top:0}.foot{padding:8px 16px;font-size:7.5px}}
 @media print{@page{size:A4;margin:16mm}html,body{background:#fff;color:#000}.mnav,.foot{display:none}.page{padding:0;max-width:none}.hero{padding:0 0 18px}a{border:0}}
 </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <header class="masthead">
-  <div class="mbrand"><b>Автор</b><span>Zonal Sovereignty Atlas · 2026</span></div>
+  <div class="mbrand"><img class="brandlogo" src="logo.svg" alt=""><b>Автор</b><span>Zonal Sovereignty Atlas · 2026</span></div>
   <nav class="mnav" aria-label="Разделы">
     <a href="atlas.html">Атлас</a>
     <a href="data.html">Документы</a>
@@ -70,30 +71,29 @@ h1{font-size:clamp(44px,7vw,88px);line-height:.9;letter-spacing:-.06em;font-weig
   <section class="hero">
     <p class="kicker">Автор · исследование и данные</p>
     <h1>Азамат Сафаров</h1>
-    <p class="dek">Собрал панель 19 стран, проверил записи по первоисточникам, свёл данные и сделал этот сайт.</p>
+    <p class="dek">Панель 19 стран, реестры регуляторов, 195 инициатив. Всё с источниками.</p>
   </section>
 
   <article class="prose">
-    <h2>Что сделано в проекте</h2>
-    <p>Панель <b>19 стран за 2013-2026</b>: 173 наблюдения страна-год, шкала режима от запрета до открытого. Проверка реестров регуляторов по семи юрисдикциям. Реестр <b>126 инициатив</b>: компании, политика, фонды, сети, DAO, государственные программы и зоны. Каталог <b>136 документов</b> и <b>48 открытых баз</b>.</p>
-    <p>Числа в панели не пересчитывались задним числом. Если источник закрыт или противоречит другому, это отмечено в данных, а не спрятано.</p>
+    <h2>Зачем этот сайт</h2>
+    <p>Я собрал его как рабочую версию исследования: панель 19 стран за 2013-2026, реестры семи юрисдикций, 195 инициатив и 136 государственных документов. Началось с вопроса, почему закон о крипто-активах есть почти везде, а список лицензий найти трудно.</p>
+    <p>Сайт нужен, чтобы числа можно было проверить. Панель, реестры и источники лежат в репозитории, у записей в таблицах есть ссылки.</p>
 
     <div class="facts">
       <div><div class="v">173</div><div class="l">наблюдения в панели</div></div>
-      <div><div class="v">126</div><div class="l">инициатив в реестре</div></div>
+      <div><div class="v">195</div><div class="l">инициатив в реестре</div></div>
       <div><div class="v">136</div><div class="l">документов в каталоге</div></div>
     </div>
 
-    <h2>Как проверялись данные</h2>
-    <p>Каждая несущая запись сверялась с первичным актом, реестром или отчётом регулятора. Где первичного текста не было, запись остаётся с пометкой «медиа»: это честнее, чем выдавать пересказ за закон.</p>
-    <p>Отдельно проверен разрыв между законом и лицензией. Оказалось, что публичный реестр лицензий есть только у ЮАР, Маврикия и Сейшел. В остальных странах его нет, и это не то же самое, что отсутствие лицензий.</p>
+    <h2>Что проверено</h2>
+    <p>Семь юрисдикций сверены с реестрами регуляторов. Публичный реестр лицензий есть у ЮАР, Маврикия и Сейшел; у остальных проверенных его нет. В панели у каждой записи указан источник: акт или медиа.</p>
 
-    <h2>Связь</h2>
-    <p>Проект открытый. Если нашли ошибку в числе, дате или источнике, напишите через issues в репозитории.</p>
+    <h2>Ошибки</h2>
+    <p>Если нашли ошибку в числе, дате или ссылке, напишите в issues. Я отвечу и поправлю запись.</p>
     <div class="links">
       <a class="gh" href="https://github.com/AzamatSafarov/africa-zonal-sovereignty" target="_blank" rel="noopener">Репозиторий</a>
       <a href="https://github.com/AzamatSafarov" target="_blank" rel="noopener">GitHub</a>
-      <a href="data.html">Данные</a>
+      <a href="data.html">Документы</a>
       <a href="about.html">О проекте</a>
     </div>
   </article>

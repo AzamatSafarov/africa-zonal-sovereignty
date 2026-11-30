@@ -167,10 +167,11 @@ p{margin:0 0 10px;max-width:70ch;font-size:13px;line-height:1.5}
   .footer{display:none}
 }
 </style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
 <header class="masthead">
-  <div class="mbrand"><b>Инициативы</b><span>Zonal Sovereignty Atlas · 195 записей · 2013-2026</span></div>
+  <div class="mbrand"><img class="brandlogo" src="logo.svg" alt=""><b>Инициативы</b><span>Zonal Sovereignty Atlas · 195 записей · 2013-2026</span></div>
   <nav class="mnav" aria-label="Разделы">
     <a href="atlas.html">Атлас</a>
     <a href="data.html">Документы</a>
@@ -210,7 +211,7 @@ p{margin:0 0 10px;max-width:70ch;font-size:13px;line-height:1.5}
     <div class="mapwrap" id="mapwrap">
       <svg id="map" role="img" aria-labelledby="mtitle mdesc" preserveAspectRatio="xMidYMid meet">
         <title id="mtitle">Карта инициатив: где какие акторы</title>
-        <desc id="mdesc">Цвет страны - доминирующая категория акторов, насыщенность и число - сколько записей до выбранного года. Панафриканские и глобальные записи вынесены под картой.</desc>
+        <desc id="mdesc">Цвет страны - доминирующая категория акторов, насыщенность и число - сколько записей до выбранного года. Записи без страны и глобальные вынесены под картой.</desc>
       </svg>
       <div class="maptip" id="tip"></div>
       <div class="maplegend">
@@ -223,7 +224,7 @@ p{margin:0 0 10px;max-width:70ch;font-size:13px;line-height:1.5}
     </div>
     <div class="mapmeta">
       <span>На карте: <b id="mcount">—</b> записей в <b id="mcountries">—</b> странах</span>
-      <span class="af">Панафриканские: <b id="afcount">—</b> · вне Африки: <b id="glcount">—</b></span>
+      <span class="af">Без страны: <b id="afcount">—</b> · вне Африки: <b id="glcount">—</b></span>
       <span id="toplist"></span>
       <span>Без даты: <b id="ndcount">—</b> · <span id="ndlab">включены в «Все»</span></span>
     </div>
@@ -12280,7 +12281,7 @@ const esc = s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const money = n=>n==null||n===''?'—':'$'+(+n/1e6).toFixed(+n>=1e7?1:2)+'m';
 const yearOf = x=>x.year===''||x.year==null?null:+x.year;
 
-const SCOPE_RU = {AF:'Панафриканские', GL:'Глобальные', CH:'Швейцария · хаб', HN:'Гондурас · внешний кейс', CF:'ЦАР', US:'США', FR:'Франция', NL:'Нидерланды'};
+const SCOPE_RU = {AF:'Без страны', GL:'Глобальные', CH:'Швейцария · хаб', HN:'Гондурас · внешний кейс', CF:'ЦАР', US:'США', FR:'Франция', NL:'Нидерланды'};
 const state = {year:null, cats:new Set(CATS.map(c=>c.k)), country:null, q:''};
 
 /* projection */
@@ -12516,7 +12517,7 @@ function fillCountrySel(){
   const g1=document.createElement('optgroup'); g1.label='Страны панели'; sel.appendChild(g1);
   C.forEach(([iso,ru])=>add(iso,ru,g1));
   const g2=document.createElement('optgroup'); g2.label='Внешние и наднациональные'; sel.appendChild(g2);
-  add('AF','Панафриканские',g2); add('GL','Глобальные',g2); add('CH','Швейцария · внешний хаб',g2); add('HN','Гондурас · внешний кейс',g2); add('US','США',g2); add('FR','Франция',g2); add('NL','Нидерланды',g2);
+  add('AF','Без страны',g2); add('GL','Глобальные',g2); add('CH','Швейцария · внешний хаб',g2); add('HN','Гондурас · внешний кейс',g2); add('US','США',g2); add('FR','Франция',g2); add('NL','Нидерланды',g2);
   const g3=document.createElement('optgroup'); g3.label='Другие страны Африки'; sel.appendChild(g3);
   add('CF','ЦАР',g3);
   sel.value=state.country||'';
