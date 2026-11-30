@@ -1,0 +1,11 @@
+year,name_ru,name_en,type,place,description_ru,source,source_url
+2013,Kipochi и BitX,Kipochi и BitX,market,Кения,Первые документированные крипто-продукты в Африке: кошелёк Kipochi с привязкой к M-Pesa и биржа BitX в Стелленбоше.,"медиа, 2013",
+2014,BitMEX на Сейшелах,BitMEX registers in Seychelles,market,Сейшелы,"BitMEX регистрируется на Сейшелах, операции идут глобально; юрисдикция получает регистрацию, но не операционный след.",Wikipedia / cryptoeconomics,
+2015,BitX переезжает в Сингапур,BitX moves to Singapore,market,ЮАР → Сингапур,BitX/Luno переносит штаб-квартиру в Сингапур после раунда $4 млн от Naspers.,"CoinDesk, 2015",https://www.coindesk.com/markets/2015/07/21/south-africas-internet-giant-leads-4-million-raise-for-bitx
+2018,RSL на Маврикии,Mauritius RSL regime,regulation,Маврикий,Маврикий вводит режим RSL и продаёт лицензии африканским и глобальным стартапам как шлюз на континент.,afrivest.org / FSC Mauritius,
+2021,Запрет CBN,CBN circular bars banks from crypto,ban,Нигерия,Центральный банк Нигерии запрещает банкам обслуживать крипто-биржи.,"CBN, 2021",
+2022,VAITOS в силе,VAITOS in force,regulation,Маврикий,Вступает в силу закон о виртуальных активах и ITO: лицензирование VASP и кастодиальных услуг.,FSC Mauritius,https://www.fscmauritius.org/media/130451/fsc-guide-on-vaitos-act.pdf
+2023,Политика Нигерии по блокчейну,National Blockchain Policy,policy,Нигерия,Правительство объявляет блокчейн инфраструктурой цифровой экономики и ставит цель «ведущего хаба».,"NITDA, 2023",https://nitda.gov.ng/wp-content/uploads/2023/05/National-Blockchain-Policy.pdf
+2024,VASP Act на Сейшелах,Seychelles VASP Act,regulation,Сейшелы,"Закон о поставщиках услуг виртуальных активов: лицензии выдаёт FSA, реестр публикуется.",FSA Seychelles,https://fsaseychelles.sc/vasp/licensed-vasps
+2025,Закон Кении,Kenya VASP Act No. 20/2025,regulation,Кения,"VASP Act принят в октябре, вступил в силу 4 ноября 2025; переходный период до ноября 2026.",Kenya Law,https://new.kenyalaw.org/akn/ke/act/2025/20
+2026,Директива Замбии,Zambia BoZ VASP circular,regulation,Замбия,Банк Замбии выпускает директиву: без лицензии оказывать услуги виртуальных активов нельзя.,CV VC 2025 / BoZ,https://cib.absa.africa/wp-content/uploads/2026/06/AfricaBlockchainReport2025.pdf

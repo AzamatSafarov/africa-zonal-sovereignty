@@ -16,6 +16,8 @@
 - `site/data/` - данные, на которых держится сайт: панель, 54 юрисдикции, 195 инициатив, 136 документов, источники.
 - `presentation/` - колода `cryptosovereignty-africa.pptx`, её PDF и текст по слайдам `SLIDES.md`.
 - `TALK.md` - полный текст доклада.
+- `KANBAN.md` - доска проекта: что готово и какие данные ждём.
+- `PROMPT_OMP_DATA_2.md` - задание на второй слой данных.
 - `DOSSIER.md`, `RESULTS_H1.md`, `RESEARCH_METHODS_BRIEF.md` - исходные материалы и расчёты.
 - `LICENSE` - MIT для кода; сторонние источники не перелицензируются.
 
@@ -26,6 +28,9 @@
 | `site/data/panel_2013_2026.csv` | 173 наблюдения страна-год, уровень режима 0-5 |
 | `site/data/regimes_54_2026.csv` | 54 африканские юрисдикции, классификация CV VC |
 | `site/data/initiatives_merged.csv` | 195 инициатив: компании, государство, капитал, сети, DAO |
+| `site/data/money_by_country_2025.csv` | сделки 2025 года по странам, панафриканские отдельной строкой |
+| `site/data/documents_by_year.csv` | 136 документов по годам выпуска |
+| `site/data/timeline_events.csv` | десять датированных событий 2013-2026 |
 | `site/data/omp/documents.csv` | 136 государственных документов |
 | `site/data/omp/claims.csv` | 54 цитаты самоописания государств |
 | `site/data/jurisdictions_7.csv` | 7 юрисдикций: правовая рамка и выдача лицензий |
