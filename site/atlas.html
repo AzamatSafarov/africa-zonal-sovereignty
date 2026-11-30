@@ -62,7 +62,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .country.hot{stroke:var(--signal);stroke-width:1.4}
 .country:focus{outline:none}
 .country:focus-visible{stroke:var(--signal);stroke-width:2}
-.cl{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.005em;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2.2px;stroke-linejoin:round}
+.cl{font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:.005em;fill:var(--ink);text-anchor:middle;pointer-events:none}
+.cl.halo{fill:var(--paper);stroke:var(--paper);stroke-width:3.4px;stroke-linejoin:round}
 .cl.small{font-size:9px}
 .cl.code{font-family:var(--mono);font-size:11px;letter-spacing:.05em}
 .docbadge{font-family:var(--mono);font-size:8px;letter-spacing:.03em;text-transform:uppercase;color:var(--signal);border-top:1px solid var(--hair2);padding-top:5px;margin-top:6px}
@@ -73,7 +74,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .island-halo{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.4;transform-box:fill-box;transform-origin:center;animation:halo 3.6s ease-out infinite}
 .island-halo.d2{animation-delay:1.2s}
 @keyframes halo{0%{transform:scale(.3);opacity:.5}75%{opacity:.1}100%{transform:scale(1.7);opacity:0}}
-.node-label{font-family:var(--display);font-size:11px;font-weight:500;fill:var(--ink);letter-spacing:-.005em;pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2.2px;stroke-linejoin:round}
+.node-label{font-family:var(--display);font-size:12px;font-weight:600;fill:var(--ink);letter-spacing:-.005em;pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2.2px;stroke-linejoin:round}
 .node-sub{font-family:var(--mono);font-size:8.5px;fill:var(--muted);pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2px;stroke-linejoin:round}
 .node-link{font-family:var(--mono);font-size:8.5px;fill:var(--signal);pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:2px;stroke-linejoin:round}
 .node-chip{display:none}
@@ -380,7 +381,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
         <button class="zbtn" id="zin" aria-label="Приблизить">+</button>
         <button class="zbtn" id="zout" aria-label="Отдалить">−</button>
         <button id="vAfrica" aria-pressed="true">Африка</button>
-        <button id="vAll" aria-pressed="false">Вся сеть · 8</button>
+        <button id="vAll" aria-pressed="false">Вся сеть · 8 связей</button>
       </div>
       <div class="yearblock">
         <div class="ylab">Год наблюдения</div>
@@ -444,7 +445,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
       </div>
 
       <div class="rule"></div>
-      <div class="secthead"><span>Узлы и острова</span><b>8</b></div>
+      <div class="secthead"><span>Узлы и острова</span><b>7</b></div>
       <div class="nodelist" id="nodelist"></div>
 
       <div class="rule"></div>
@@ -453,7 +454,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 
       <div style="margin-top:10px">
         <div class="rule soft"></div>
-        <details class="details-country">
+        <details class="details-country" open>
           <summary>Текстовый список 19 стран · <span id="altcount">2026</span></summary>
           <ul id="altlist"></ul>
         </details>
@@ -536,6 +537,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
     <span><b>Graduated sovereignty</b> · Айхва Онг, 1999/2006</span>
     <span>Закон действует на всей территории · лицензия только в анклаве</span>
     <span><b>Шкала</b> 0 запрет · 1 ограничение · 2 разработка · 3 песочница · 4 лицензирование · 5 открытый</span>
+    <span><a href="https://github.com/AzamatSafarov/africa-zonal-sovereignty" target="_blank" rel="noopener">GitHub</a> · <a href="about.html">О проекте</a></span>
   </footer>
 </div>
 <div class="sr" id="live" aria-live="polite"></div>
@@ -597,7 +599,6 @@ const NODES = [
   {id:'DXB',num:'01',n:'Дубай',c:'ОАЭ',what:'DMCC Crypto Centre, 2021',note:'капитал, лицензирование, релокация основателей',short:'Дубай · DMCC, 2021',lat:25.2048,lng:55.2708},
   {id:'AUH',num:'02',n:'Абу-Даби',c:'ОАЭ',what:'ADGM',note:'лицензировал Venom, через который Кения строила хаб',short:'Абу-Даби · ADGM',lat:24.4539,lng:54.3773},
   {id:'SIN',num:'03',n:'Сингапур',c:'',what:'MAS, 2020',note:'образец лицензионной модели; туда ушёл BitX/Luno',short:'Сингапур · MAS, 2020',lat:1.3521,lng:103.8198},
-  {id:'HKG',num:'04',n:'Гонконг',c:'',what:'SFC, 2023',note:'референс режима VATP/VASP, прямой связи нет',short:'Гонконг · SFC, 2023',lat:22.3193,lng:114.1694},
   {id:'ZRH',num:'05',n:'Цюрих',c:'',what:'CV VC',note:'издатель отчётов о блокчейн-Африке вместе с Absa',short:'Цюрих · CV VC',lat:47.3769,lng:8.5417},
   {id:'CHN',num:'06',n:'Китай',c:'',what:'майнинг, 2025',note:'связь с Эфиопией при запрете платежей',short:'Китай · майнинг, 2025',lat:35.0,lng:108.0},
   {id:'SC',num:'07',n:'Сейшелы',c:'',what:'VASP Act 2024',note:'BitMEX, 2014 · регистрация в мир',short:'Сейшелы · VASP Act 2024',lat:-4.68,lng:55.49,island:true},
@@ -622,7 +623,7 @@ const FIND = [{"m":"300 из 512","t":"ЮАР лицензирует промы�
 const HUB = [{"c":"RW","n":5,"l":"нет"},{"c":"KE","n":4,"l":"нет"},{"c":"NG","n":4,"l":"нет"},{"c":"MA","n":3,"l":"—"},{"c":"MU","n":3,"l":"частично"},{"c":"ET","n":2,"l":"—"},{"c":"GH","n":2,"l":"—"},{"c":"SN","n":2,"l":"—"},{"c":"ZA","n":1,"l":"подтверждено"},{"c":"ZM","n":1,"l":"—"},{"c":"ZW","n":1,"l":"нет"}];
 /*ATLAS_DATA_END*/
 const POS = {
-  DXB:[25.2048,55.2708], AUH:[24.4539,54.3773], SIN:[1.3521,103.8198], HKG:[22.3193,114.1694], ZRH:[47.3769,8.5417], CHN:[35.0,108.0],
+  DXB:[25.2048,55.2708], AUH:[24.4539,54.3773], SIN:[1.3521,103.8198], ZRH:[47.3769,8.5417], CHN:[35.0,108.0],
   KE:[0.55,37.91], ZA:[-29.71,23.67], NG:[9.44,7.5], ET:[8.6,39.6], SC:[-4.68,55.49], MU:[-20.35,57.55]
 };
 const BY = Object.fromEntries(C.map(c=>[c.iso,c]));
@@ -745,11 +746,13 @@ const countryLabelEls={};
 const wanted=C.map(c=>({c,f:SHAPE[c.iso]})).filter(o=>o.f);
 wanted.sort((a,b)=>(b.f.p[0]?b.f.p[0][0].length:0)-(a.f.p[0]?a.f.p[0][0].length:0));
 wanted.forEach(({c,f})=>{
+  const th=el('text',{class:'cl halo','data-iso':c.iso},gLabels);
+  th.textContent=c.ru;
   const t=el('text',{class:'cl','data-iso':c.iso},gLabels);
   t.textContent=c.ru;
   const line=el('line',{class:'ll','data-iso':c.iso},gLabels);
   line.style.display='none';
-  countryLabelEls[c.iso]={t,line,pt:pt(f.lx,f.ly)};
+  countryLabelEls[c.iso]={t,th,line,pt:pt(f.lx,f.ly)};
 });
 
 /* nodes */
@@ -784,7 +787,7 @@ NODES.forEach(n=>{
   const t1=el('text',{class:'node-label'},lg); t1.textContent=l1;
   const t2=el('text',{class:'node-sub'},lg); t2.textContent=n.island?'':n.what;
   const t3=el('text',{class:'node-link'},lg);
-  if(n.island) t3.textContent = n.id==='SC'?'BitMEX, 2014 · в мир':'RSL, 2018 · в Африку';
+  if(n.island) t3.textContent = n.id==='SC'?'регистрация · в мир':'регистрация · в Африку';
   const line=el('line',{class:'ll'},lg);
   const chip=el('g',{class:'node-chip'},lg);
   el('circle',{r:8},chip);
@@ -915,7 +918,7 @@ function labelLayout(){
   add(view.x, view.y+view.h*0.78, view.w*0.36, view.h*0.22);
 
   const chip=chipMode();
-  const order=['DXB','AUH','SC','MU','SIN','HKG','ZRH','CHN'];
+  const order=['DXB','AUH','SC','MU','SIN','ZRH','CHN'];
   order.forEach(id=>{
     const L=nodeLabelEls[id], n=NODES.find(x=>x.id===id);
     const pr=nodeEls[id].p;
@@ -945,7 +948,6 @@ function labelLayout(){
       SC:[[16,16],[16,36],[-w-16,16],[16,-22]],
       MU:[[16,16],[16,36],[-w-16,16],[16,-22]],
       SIN:[[14,-26],[14,14],[-w-14,-26],[14,-46]],
-      HKG:[[14,-26],[14,14],[-w-14,-26],[14,-46]],
       ZRH:[[-w-14,-28],[-w-14,14],[14,-28],[-w-14,-48]],
       CHN:[[14,-28],[14,14],[-w-14,-28],[14,-48]]
     };
@@ -981,9 +983,10 @@ function labelLayout(){
   });
 
   const placeCountry=(o,pr,w,h,code,text,iso)=>{
-    o.t.textContent=text;
+    o.t.textContent=text; o.th.textContent=text;
     o.t.setAttribute('class','cl'+(code?' code':''));
-    if(!inView(pr,10)){ o.t.style.display='none'; return null; }
+    o.th.setAttribute('class','cl halo'+(code?' code':''));
+    if(!inView(pr,10)){ o.t.style.display='none'; o.th.style.display='none'; return null; }
     const tries=[[0,0],[0,-9],[10,0],[-10,0],[0,9],[12,-8],[-12,-8],[12,8],[-12,8]];
     let pos=null;
     for(const t of tries){
@@ -991,16 +994,18 @@ function labelLayout(){
       if(fits(b)){pos=b;break;}
     }
     if(!pos){
-      o.t.textContent=code?text:(iso||text);
+      const ft=code?text:(iso||text);
+      o.t.textContent=ft; o.th.textContent=ft;
       o.t.setAttribute('class','cl code');
-      o.t.style.display='';
-      o.t.setAttribute('x',pr[0]+7);
-      o.t.setAttribute('y',pr[1]-5);
+      o.th.setAttribute('class','cl halo code');
+      o.t.style.display=''; o.th.style.display='';
+      o.t.setAttribute('x',pr[0]+7); o.th.setAttribute('x',pr[0]+7);
+      o.t.setAttribute('y',pr[1]-5); o.th.setAttribute('y',pr[1]-5);
       return {x:pr[0]+7,y:pr[1]-5,w,h};
     }
-    o.t.style.display='';
-    o.t.setAttribute('x',pos.x+w/2);
-    o.t.setAttribute('y',pos.y+(code?8:9));
+    o.t.style.display=''; o.th.style.display='';
+    o.t.setAttribute('x',pos.x+w/2); o.th.setAttribute('x',pos.x+w/2);
+    o.t.setAttribute('y',pos.y+(code?8:9)); o.th.setAttribute('y',pos.y+(code?8:9));
     return pos;
   };
   if(isFar){
@@ -1012,7 +1017,7 @@ function labelLayout(){
   }else{
     wanted.forEach(({c})=>{
       const o=countryLabelEls[c.iso];
-      const w=c.ru.length*7.0+6;
+      const w=c.ru.length*7.6+6;
       const pos=placeCountry(o,o.pt,w,12,false,c.ru,c.iso);
       if(!pos){ o.line.style.display='none'; return; }
       const tx=pos.x+w/2, ty=pos.y+9;
@@ -1080,6 +1085,11 @@ function counts(){
   C.forEach(c=>{const v=c.s[year-2013]; if(v!=null){arr[v]++;n++;}});
   return {arr,n};
 }
+function labelInk(l,c){
+  l.t.style.fill=c;
+  const h=(c==='#F7F6F2')?'#11110F':'#F7F6F2';
+  l.th.style.fill=h; l.th.style.stroke=h;
+}
 function renderCountries(){
   C.forEach(c=>{
     const v=c.s[year-2013];
@@ -1103,7 +1113,7 @@ function renderCountries(){
       }
       if(l){
         const light=fill && n<4;
-        l.t.style.fill=fill?(light?'#11110F':'#F7F6F2'):'#6B685F';
+        labelInk(l,fill?(light?'#11110F':'#F7F6F2'):'#6B685F');
       }
       return;
     }
@@ -1125,7 +1135,7 @@ function renderCountries(){
         if(o&&o.dot) o.dot.style.fill='#F7F6F2';
       }
       if(l){
-        l.t.style.fill=m.amount?(m.amount>=5e6?'#F7F6F2':'#11110F'):'#6B685F';
+        labelInk(l,m.amount?(m.amount>=5e6?'#F7F6F2':'#11110F'):'#6B685F');
       }
       return;
     }
@@ -1146,7 +1156,7 @@ function renderCountries(){
     }
     if(l){
       const dark=v!=null && (v===0||v===1||v===4||v===5);
-      l.t.style.fill=(dim||off)?'#6B685F':(dark?'#F7F6F2':(v!=null?'#11110F':'#6B685F'));
+      labelInk(l,(dim||off)?'#6B685F':(dark?'#F7F6F2':(v!=null?'#11110F':'#6B685F')));
     }
   });
 }
@@ -1402,8 +1412,11 @@ function updateIslandLabels(){
   NODES.forEach(n=>{
     if(!n.island)return;
     const L=nodeLabelEls[n.id]; if(!L)return;
-    const w=n.id==='SC'?(year<2024?'BitMEX, 2014':'VASP Act 2024'):(year<2022?'RSL, 2018':'VAITOS 2022');
-    L.t1.textContent=`${n.n} · ${w}`;
+    const start=n.id==='SC'?2014:2018;
+    let w='';
+    if(year>=start) w=n.id==='SC'?(year<2024?'BitMEX, 2014':'VASP Act 2024'):(year<2022?'RSL, 2018':'VAITOS 2022');
+    L.t1.textContent=w?`${n.n} · ${w}`:n.n;
+    L.t3.textContent=year>=start?(n.id==='SC'?'регистрация · в мир':'регистрация · в Африку'):'';
   });
 }
 function render(){

@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .masthead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:16px 30px 12px;border-bottom:1px solid var(--ink)}
 .mbrand{display:flex;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .mbrand b{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.mbrand{min-width:0;flex-wrap:wrap}
 .mnav{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .mnav a{border:0}
 .mnav a:hover{color:var(--ink)}
@@ -49,6 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .printb{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--hair);padding:5px 8px;color:var(--muted)}
 .printb:hover{border-color:var(--ink);color:var(--ink)}
 .wrap{max-width:1360px;margin:0 auto;padding:0 30px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:48px}
+.wrap>article{min-width:0}
 .toc{position:sticky;top:20px;align-self:start;padding:26px 0 40px;font-family:var(--mono);font-size:9px;line-height:2.05;letter-spacing:.03em;color:var(--muted)}
 .toc .tl{color:var(--ink);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
 .toc a{display:block;border:0;color:var(--muted)}
@@ -263,6 +265,11 @@ details .in{padding-top:10px}
       <p class="secno">03d · Документы</p>
       <h2>136 документов: что государство говорит о себе</h2>
       <p class="lede">114 из 136 выпущены государством или регулятором: законы, стратегии, пресс-релизы, годовые отчёты. У каждой строки открытый URL. Сканы читаны локальным OCR.</p>
+      <ul class="theses">
+        <li><span class="n">01</span><span><b>Кения.</b> В законе 164 вхождения «virtual asset» и ноль «crypto».</span></li>
+        <li><span class="n">02</span><span><b>Нигерия.</b> В политике 179 упоминаний «blockchain», в стратегии 305; «суверенитет» почти не встречается.</span></li>
+        <li><span class="n">03</span><span><b>Эфиопия.</b> Стратегия говорит blockchain и sovereignty, платёжный документ - crypto и virtual asset. Одно государство, два словаря.</span></li>
+      </ul>
       <div class="scroll"><table class="tbl" id="ompdocstbl"></table></div>
     </section>
 
@@ -319,6 +326,7 @@ details .in{padding-top:10px}
 <footer class="footer">
   <span><b>Zonal Sovereignty Atlas</b> · открытые данные</span>
   <span>19 стран · 173 наблюдения · 54 юрисдикции · 195 инициатив</span>
+  <span><a href="https://github.com/AzamatSafarov/africa-zonal-sovereignty" target="_blank" rel="noopener">GitHub</a> · <a href="about.html">О проекте</a></span>
   <span>30.11.2026</span>
 </footer>
 

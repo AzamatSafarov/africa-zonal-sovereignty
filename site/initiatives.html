@@ -40,9 +40,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .masthead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:15px 28px 11px;border-bottom:1px solid var(--ink)}
 .mbrand{display:flex;align-items:baseline;gap:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .mbrand b{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.mbrand{min-width:0;flex-wrap:wrap}
 .mnav{display:flex;gap:13px;flex-wrap:wrap;font-family:var(--mono);font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .mnav a{border:0}.mnav a:hover{color:var(--ink)}.mnav a.now{color:var(--ink);border-bottom:1px solid var(--signal)}
 .page{max-width:1280px;margin:0 auto;padding:0 28px 70px}
+.page>section{min-width:0}
+.scroll{min-width:0}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;padding:24px 0 18px;border-bottom:1px solid var(--ink);align-items:end}
 .kicker{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 h1{font-size:clamp(40px,4.6vw,58px);line-height:.93;letter-spacing:-.05em;font-weight:700;margin:0 0 12px}
@@ -260,6 +263,7 @@ p{margin:0 0 10px;max-width:70ch;font-size:13px;line-height:1.5}
 <footer class="footer">
   <span><b>Zonal Sovereignty Atlas</b> · инициативы</span>
   <span>195 записей · 34 компании · 65 государство · 47 капитал · 14 сетей · 35 DAO</span>
+  <span><a href="https://github.com/AzamatSafarov/africa-zonal-sovereignty" target="_blank" rel="noopener">GitHub</a> · <a href="about.html">О проекте</a></span>
   <span>30.11.2026</span>
 </footer>
 
